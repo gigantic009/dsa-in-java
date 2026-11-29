@@ -3,9 +3,10 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class SlidingWindowMaximum {
+    // Time: O(n); auxiliary space: O(k).
     public static int[] max(int[] arr, int k) {
-        if (k <= 0 || k > arr.length) {
-            throw new IllegalArgumentException("Invalid window");
+        if (arr == null || k <= 0 || k > arr.length) {
+            throw new IllegalArgumentException("Invalid array or window size");
         }
 
         int[] result = new int[arr.length - k + 1];
@@ -17,7 +18,7 @@ public class SlidingWindowMaximum {
                 deque.removeFirst();
             }
 
-            // Keep the values in the deque decreasing from front to back.
+            // Keep values decreasing from front to back.
             while (!deque.isEmpty() && arr[deque.peekLast()] <= arr[i]) {
                 deque.removeLast();
             }
