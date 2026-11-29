@@ -9,13 +9,17 @@ import java.util.Scanner;
 
 public class PairSumSortedRotatedArray {
     public static boolean hasPair(int[] numbers, long target) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("Array must not be null");
+        }
+
         int n = numbers.length;
         if (n < 2) {
             return false;
         }
 
-        // Find the rotation break; the element after it is the smallest value.
-        int pivot = 0;
+        // If there is no rotation drop, the largest value is at the last index.
+        int pivot = n - 1;
         for (int i = 0; i < n - 1; i++) {
             if (numbers[i] > numbers[i + 1]) {
                 pivot = i;
@@ -43,17 +47,26 @@ public class PairSumSortedRotatedArray {
                 right = (n + right - 1) % n;
             }
         }
+
         return false;
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
+
+        if (n < 0) {
+            System.out.println("Invalid array size");
+            sc.close();
+            return;
+        }
+
         int[] numbers = new int[n];
         for (int i = 0; i < n; i++) {
             numbers[i] = sc.nextInt();
         }
         long target = sc.nextLong();
+
         System.out.println(hasPair(numbers, target) ? "YES" : "NO");
         sc.close();
     }
