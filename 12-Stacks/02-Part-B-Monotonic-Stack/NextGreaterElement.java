@@ -3,7 +3,12 @@ import java.util.Arrays;
 import java.util.Deque;
 
 public class NextGreaterElement {
+    // Time: O(n); auxiliary space: O(n).
     public static int[] findNextGreater(int[] arr) {
+        if (arr == null) {
+            throw new IllegalArgumentException("Array must not be null");
+        }
+
         int[] answer = new int[arr.length];
         Deque<Integer> stack = new ArrayDeque<>();
 

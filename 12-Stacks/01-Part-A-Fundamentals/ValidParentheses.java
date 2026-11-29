@@ -4,20 +4,35 @@ import java.util.Deque;
 import java.util.Scanner;
 
 public class ValidParentheses {
+    // Time: O(n); auxiliary space: O(n).
     public static boolean isValid(String s) {
+        if (s == null) {
+            throw new IllegalArgumentException("String must not be null");
+        }
+
         Deque<Character> stack = new ArrayDeque<>();
         for (char ch : s.toCharArray()) {
             if (ch == '(' || ch == '[' || ch == '{') {
-                stack.push(ch); // Store opening brackets until their closing pair arrives.
-            } else {
-                if (stack.isEmpty()) return false;
-                char top = stack.pop();
-                if ((ch == ')' && top != '(') ||
-                    (ch == ']' && top != '[') ||
-                    (ch == '}' && top != '{')) return false;
+                stack.push(ch);
+                continue;
+            }
+
+            if (ch != ')' && ch != ']' && ch != '}') {
+                return false;
+            }
+            if (stack.isEmpty()) {
+                return false;
+            }
+
+            char top = stack.pop();
+            if ((ch == ')' && top != '(')
+                    || (ch == ']' && top != '[')
+                    || (ch == '}' && top != '{')) {
+                return false;
             }
         }
-        return stack.isEmpty(); // Unmatched opening brackets invalidate the string.
+
+        return stack.isEmpty();
     }
 
     public static void main(String[] args) {
