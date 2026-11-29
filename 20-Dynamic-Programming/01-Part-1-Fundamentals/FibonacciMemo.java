@@ -4,8 +4,11 @@ import java.util.Arrays;
 public class FibonacciMemo {
     // int can represent Fibonacci numbers only through F(46).
     public static int fib(int n) {
-        if (n < 0 || n > 46) {
-            throw new ArithmeticException("n must be between 0 and 46");
+        if (n < 0) {
+            throw new IllegalArgumentException("n must be nonnegative");
+        }
+        if (n > 46) {
+            throw new ArithmeticException("Fibonacci value exceeds int range");
         }
 
         int[] memo = new int[n + 1];
