@@ -21,19 +21,24 @@ public class PathSum {
     }
 
     public static boolean exists(Node root, int target) {
+        return exists(root, (long) target);
+    }
+
+    private static boolean exists(Node root, long remainingTarget) {
         if (root == null) {
             return false;
         }
 
-        // Subtract the current node from the remaining target.
-        target -= root.value;
+        // Widen before subtracting so paths using extreme int values do not wrap.
+        remainingTarget -= root.value;
 
         // A path counts only if it reaches a leaf with no remainder.
         if (root.left == null && root.right == null) {
-            return target == 0;
+            return remainingTarget == 0;
         }
 
         // Check either child; one matching path is enough.
-        return exists(root.left, target) || exists(root.right, target);
+        return exists(root.left, remainingTarget)
+                || exists(root.right, remainingTarget);
     }
 }
