@@ -1,5 +1,5 @@
 // Generates binary representations from 1 through n using a FIFO queue.
-// Time and space: O(n).
+// Time: O(n log n) total string work; auxiliary space: O(n log n).
 import java.util.ArrayDeque;
 import java.util.Queue;
 
