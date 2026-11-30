@@ -45,6 +45,11 @@ A common square-matrix 90-degree clockwise rotation strategy is transpose follow
 ## 6. Search in sorted matrix
 Do not assume every matrix is sorted in the same way. A globally sorted matrix supports flattened binary search; a row/column sorted matrix can use staircase search. State the precondition before choosing an algorithm.
 
+### Staircase search (rows and columns sorted)
+When every row and every column is sorted in ascending order, start at the top-right cell. If it is larger than the target, move left; if it is smaller, move down. Each move removes one row or column from consideration, so the search takes O(rows + columns) time and O(1) extra space.
+
+See [SearchRowColumnSortedMatrix.java](./01-Matrix-Fundamentals/SearchRowColumnSortedMatrix.java) for the Java example. It expects a rectangular matrix with both row-wise and column-wise ordering; it returns false for null or empty input and rejects jagged rows.
+
 ## 7. Implementation contracts and complexity
 
 | Implementation | Input contract | Time | Extra space |
