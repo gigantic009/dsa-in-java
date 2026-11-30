@@ -3,9 +3,11 @@ import java.util.Scanner;
 public class SearchRowColumnSortedMatrix {
     // Each row and column must be sorted in ascending order.
     static boolean search(int[][] matrix, int target) {
-        if (matrix == null || matrix.length == 0
-                || matrix[0] == null || matrix[0].length == 0) {
+        if (matrix == null || matrix.length == 0) {
             return false;
+        }
+        if (matrix[0] == null) {
+            throw new IllegalArgumentException("Matrix must be rectangular");
         }
 
         int rows = matrix.length;
@@ -14,6 +16,9 @@ public class SearchRowColumnSortedMatrix {
             if (matrix[row] == null || matrix[row].length != cols) {
                 throw new IllegalArgumentException("Matrix must be rectangular");
             }
+        }
+        if (cols == 0) {
+            return false;
         }
 
         int row = 0;
