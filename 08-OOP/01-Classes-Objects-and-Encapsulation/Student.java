@@ -2,10 +2,17 @@ import java.util.Scanner;
 
 /** Demonstrates a class, constructor, object and encapsulated fields. */
 public class Student {
-    private String name;
-    private int roll;
+    private final String name;
+    private final int roll;
 
     public Student(String name, int roll) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name must not be blank.");
+        }
+        if (roll <= 0) {
+            throw new IllegalArgumentException("Roll number must be positive.");
+        }
+
         this.name = name; // this.name refers to the field belonging to this object.
         this.roll = roll;
     }
@@ -27,6 +34,12 @@ public class Student {
 
         System.out.print("Roll number: ");
         int roll = sc.nextInt();
+
+        if (name.isBlank() || roll <= 0) {
+            System.out.println("Name must not be blank and roll number must be positive.");
+            sc.close();
+            return;
+        }
 
         Student student = new Student(name, roll);
         System.out.println("Name: " + student.getName());
