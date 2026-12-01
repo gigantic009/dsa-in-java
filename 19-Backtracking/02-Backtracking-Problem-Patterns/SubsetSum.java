@@ -35,7 +35,7 @@ public class SubsetSum {
         path.remove(path.size() - 1);
     }
 
-    public static void main(String[]args) {
+    public static void main(String[] args) {
         int[] values = {2, 3, 5};
         System.out.println(find(values, 5));
     }
