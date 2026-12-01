@@ -6,7 +6,7 @@ public class BankAccount {
 
     public BankAccount(double initialBalance) {
         if (!Double.isFinite(initialBalance) || initialBalance < 0) {
-            throw new IllegalArgumentException("Initial balance cannot be negative.");
+            throw new IllegalArgumentException("Initial balance must be finite and non-negative.");
         }
         balance = initialBalance;
     }
@@ -40,7 +40,7 @@ public class BankAccount {
         double initialBalance = sc.nextDouble();
 
         if (!Double.isFinite(initialBalance) || initialBalance < 0) {
-            System.out.println("Initial balance cannot be negative.");
+            System.out.println("Initial balance must be finite and non-negative.");
             sc.close();
             return;
         }
