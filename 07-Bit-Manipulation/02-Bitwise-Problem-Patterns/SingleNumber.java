@@ -5,6 +5,10 @@ public class SingleNumber {
 
     // XOR cancels pairs: x ^ x = 0, and 0 ^ x = x.
     public static int find(int[] nums) {
+        if (nums == null || nums.length == 0) {
+            throw new IllegalArgumentException("Input array must not be empty.");
+        }
+
         int answer = 0;
 
         for (int value : nums) {
