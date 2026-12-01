@@ -15,6 +15,7 @@ The following are implemented Java examples in this repository. Source files var
 | Arrays | Binary search in sorted array | [BinarySearch.java](03-Arrays/02-Searching/BinarySearch.java) | O(log n) | O(1) |
 | Arrays | Maximum subarray sum (Kadane) | [KadaneAlgorithm.java](03-Arrays/04-Subarrays-and-Prefix-Sum/KadaneAlgorithm.java) | O(n) | O(1) |
 | Sorting | Merge sort | [MergeSort.java](04-Searching-and-Sorting/03-Divide-and-Conquer-Sorting/MergeSort.java) | O(n log n) | O(n) |
+| 2D arrays | Search in row-and-column sorted matrix | [SearchRowColumnSortedMatrix.java](05-Two-D-Arrays/01-Matrix-Fundamentals/SearchRowColumnSortedMatrix.java) | O(r + c) | O(1) |
 | Recursion | Factorial | [FactorialRecursion.java](09-Recursion/01-Part-A-Fundamentals/FactorialRecursion.java) | O(n) | O(n) |
 | Recursion | Fast power | [FastPower.java](09-Recursion/01-Part-A-Fundamentals/FastPower.java) | O(log n) | O(log n) |
 | Recursion | First occurrence in array | [FirstOccurrence.java](09-Recursion/01-Part-A-Fundamentals/FirstOccurrence.java) | O(n) | O(n) |
