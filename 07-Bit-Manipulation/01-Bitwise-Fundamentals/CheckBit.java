@@ -6,7 +6,7 @@ public class CheckBit {
     // Bit positions are zero-based: position 0 is the rightmost bit.
     public static boolean isSet(int number, int bit) {
         if (bit < 0 || bit > 31) {
-            return false;
+            throw new IllegalArgumentException("Bit position must be between 0 and 31.");
         }
 
         // Shift 1 into the requested position, then use AND to inspect it.

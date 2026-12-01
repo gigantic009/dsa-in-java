@@ -5,14 +5,14 @@ import java.util.Scanner;
 /** Generates all subsets by treating each bitmask as a subset selection. */
 public class GenerateSubsetsBitmask {
 
-    // Time complexity: O(n * 2^n), because each mask checks every element.
+    // Time and output space: O(n * 2^n).
     public static List<List<Integer>> subsets(int[] nums) {
         if (nums == null) {
             throw new IllegalArgumentException("Input array must not be null.");
         }
-        // Explicit cap protects against exponential memory/time consumption.
-        if (nums.length > 20) {
-            throw new IllegalArgumentException("Bitmask subset generation is limited to 20 elements.");
+        // A lower cap avoids excessive output and memory for exponential growth.
+        if (nums.length > 16) {
+            throw new IllegalArgumentException("Bitmask subset generation is limited to 16 elements.");
         }
         List<List<Integer>> result = new ArrayList<>();
         int limit = 1 << nums.length; // n elements produce 2^n subset masks.
@@ -36,11 +36,11 @@ public class GenerateSubsetsBitmask {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter array size (at most 20 for bitmask enumeration): ");
+        System.out.print("Enter array size (at most 16 for bitmask enumeration): ");
         int n = scanner.nextInt();
 
-        if (n < 0 || n > 20) {
-            System.out.println("Please enter a size between 0 and 20.");
+        if (n < 0 || n > 16) {
+            System.out.println("Please enter a size between 0 and 16.");
             scanner.close();
             return;
         }
