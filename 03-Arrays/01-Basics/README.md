@@ -9,6 +9,8 @@
 ## Implemented solutions
 - [Find minimum and maximum](ArrayMinMax.java) — `findMinMax(int[])` returns `{minimum, maximum}` and rejects null/empty input.
 - [Reverse an array in place](ReverseArray.java) — `reverse(int[])` mutates the supplied array and rejects null; empty arrays are allowed.
+- [Alternate non-negative and negative values](AlternatingPositiveNegative.java) — preserves order within each group, treats zero as non-negative, and places any extras at the end; O(n) time and O(n) extra space.
+- [Minimize the maximum height difference](MinimizeMaximumHeightDifference.java) — `minimizeDifference(int[], int)` validates non-negative heights and k, sorts a copy, and checks each split; O(n log n) time and O(n) extra space.
 
 ## Question checklist (Easy → Medium)
 > These are the planned practice questions for this subtopic. A question is marked implemented only when its standalone Java file is committed here.
@@ -33,19 +35,20 @@
 - [ ] Merge two sorted arrays
 - [ ] Union of two sorted arrays
 - [ ] Intersection of two arrays
-- [ ] Rearrange array elements alternately (where constraints permit)
+- [x] Rearrange non-negative and negative array elements alternately — `AlternatingPositiveNegative.java` (zero is non-negative)
 - [ ] Leaders in an array
+- [x] Minimize the maximum height difference — `MinimizeMaximumHeightDifference.java`
 - [ ] Equilibrium index / pivot index
 
 ## Combinations of r elements
 
-For `[1, 2, 3, 4]` and `r = 2`, choose indices in increasing order:
+For [1, 2, 3, 4] and r = 2, choose indices in increasing order:
 
 1. Choose 1, then 2, 3 or 4.
 2. Choose 2, then 3 or 4.
 3. Choose 3, then 4.
 
-The output is `1 2`, `1 3`, `1 4`, `2 3`, `2 4`, `3 4`. Advancing the next start index prevents reusing an element and avoids permutation duplicates. When `r = 0`, there is one empty combination (printed as a blank line). If equal values occur at different indices, two different index combinations may print the same values; this example treats positions as distinct.
+The output is 1 2, 1 3, 1 4, 2 3, 2 4, 3 4. Advancing the next start index prevents reusing an element and avoids permutation duplicates. When r = 0, there is one empty combination (printed as a blank line). If equal values occur at different indices, two different index combinations may print the same values; this example treats positions as distinct.
 
 - **Time:** O(1 + C(n,r) × r), including the base case when r = 0.
 - **Working space:** O(r + 1) for the current combination and recursion depth, excluding console output.
