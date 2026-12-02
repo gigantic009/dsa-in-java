@@ -1,10 +1,11 @@
 // Naive recursive Fibonacci: intentionally demonstrates overlapping subproblems.
 // Time Complexity: O(2^n) upper bound; Space Complexity: O(n) recursion depth.
-// This version is meant for small n; values above roughly 40 become very slow.
+// This naïve version is capped at n = 40; use memoization for larger inputs.
 import java.util.Scanner;
 
 public class FibonacciRecursion {
     private static final int MAX_NAIVE_N = 40;
+
     public static long fibonacci(int n) {
         if (n < 0 || n > MAX_NAIVE_N) {
             throw new IllegalArgumentException("n must be between 0 and 40 for naive recursion");
