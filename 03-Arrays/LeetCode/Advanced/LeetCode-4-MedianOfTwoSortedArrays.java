@@ -6,6 +6,7 @@
 import java.util.Scanner;
 
 class LeetCode4MedianOfTwoSortedArrays {
+    // Both input arrays must be sorted in non-decreasing order.
     public static double findMedian(int[] first, int[] second) {
         if (first == null || second == null) {
             throw new IllegalArgumentException("Arrays must not be null.");
