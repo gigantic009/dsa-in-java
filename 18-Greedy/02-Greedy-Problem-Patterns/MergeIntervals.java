@@ -3,7 +3,9 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
-/** Merges overlapping intervals. The input is not modified. */
+/** Merges overlapping intervals. The input is not modified.
+ * LeetCode: 56 - Merge Intervals (Medium).
+ */
 public class MergeIntervals {
     // Time: O(n log n); auxiliary space: O(n) for the copied intervals and output.
     public static int[][] merge(int[][] intervals) {
