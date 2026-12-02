@@ -32,7 +32,7 @@ Time O(n log n); extra space O(n).
 
 **Proof idea:** if a solution takes weight from a lower-ratio item while a higher-ratio item is available, exchanging equal weight for the higher-ratio item cannot decrease total value. Repeat until the highest ratios are used first.
 
-This proof requires divisible items and positive weights. It does not apply to 0/1 knapsack. The implementation copies the item array and requires finite values, positive weights and a positive ratio representable as a finite double. It computes amount × (value/weight), avoiding underflow in amount/weight; ratios that overflow or underflow to zero are rejected, and a total outside the double range throws.
+This proof requires divisible items and positive weights. It does not apply to 0/1 knapsack. The implementation copies the item array and requires finite values, positive weights and a positive ratio representable as a finite double. For a whole item it uses the stored value directly. For a partial item it uses (amount/weight) × value when the fraction is representable, and falls back to amount × (value/weight) only when the fraction underflows to zero. Positive ratios that overflow or underflow to zero are rejected, and a total outside the double range throws.
 
 Time O(n log n); extra space O(n).
 
