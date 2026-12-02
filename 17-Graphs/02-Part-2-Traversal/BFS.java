@@ -1,12 +1,15 @@
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 
 /** Breadth-first traversal from a starting vertex. */
 public class BFS {
-    public static void traverse(List<List<Integer>> graph, int start) {
+
+    public static List<Integer> traverse(List<List<Integer>> graph, int start) {
         validateGraphAndStart(graph, start);
 
+        List<Integer> order = new ArrayList<>();
         boolean[] visited = new boolean[graph.size()];
         Queue<Integer> queue = new ArrayDeque<>();
 
@@ -15,7 +18,7 @@ public class BFS {
 
         while (!queue.isEmpty()) {
             int current = queue.remove();
-            System.out.print(current + " ");
+            order.add(current);
 
             for (int neighbor : graph.get(current)) {
                 if (!visited[neighbor]) {
@@ -24,6 +27,8 @@ public class BFS {
                 }
             }
         }
+
+        return order;
     }
 
     static void validateGraph(List<List<Integer>> graph) {
@@ -53,6 +58,6 @@ public class BFS {
     public static void main(String[] args) {
         List<List<Integer>> graph = AdjacencyList.build(5,
                 new int[][]{{0, 1}, {0, 2}, {1, 3}, {2, 4}});
-        traverse(graph, 0); // 0 1 2 3 4
+        System.out.println(traverse(graph, 0)); // [0, 1, 2, 3, 4]
     }
 }
