@@ -50,8 +50,19 @@ public class FractionalKnapsack {
 
             double amount = Math.min(capacity, item.weight);
             double ratio = item.value / item.weight;
-            // Multiply the amount by the ratio; do not divide amount by weight first.
-            double addedValue = amount * ratio;
+            double fraction = amount / item.weight;
+            double addedValue;
+
+            if (amount == item.weight) {
+                // Preserve the exact stored value for a whole item.
+                addedValue = item.value;
+            } else if (fraction > 0) {
+                // A representable fraction cannot make the contribution exceed item.value.
+                addedValue = fraction * item.value;
+            } else {
+                // Fall back when amount / weight underflows to zero.
+                addedValue = amount * ratio;
+            }
 
             if (!Double.isFinite(total + addedValue)) {
                 throw new ArithmeticException("Total value exceeds the double range.");
