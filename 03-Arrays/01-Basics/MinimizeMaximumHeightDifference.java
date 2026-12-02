@@ -18,14 +18,20 @@ public class MinimizeMaximumHeightDifference {
             sc.close();
             return;
         }
-        if (n < 0 || k < 0) {
-            System.out.println("Array size and k must be non-negative");
+        if (k < 0) {
+            System.out.println("k must be non-negative");
             sc.close();
             return;
         }
+
         int[] heights = new int[n];
         for (int i = 0; i < n; i++) {
             heights[i] = sc.nextInt();
+            if (heights[i] < 0) {
+                System.out.println("Tower heights must be non-negative");
+                sc.close();
+                return;
+            }
         }
         if (n <= 1) {
             System.out.println(0);
