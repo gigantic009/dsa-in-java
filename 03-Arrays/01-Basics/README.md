@@ -7,8 +7,8 @@
 - Reference semantics and arrays as method arguments.
 
 ## Implemented solutions
-- [Find minimum and maximum](ArrayMinMax.java)
-- [Reverse an array in place](ReverseArray.java)
+- [Find minimum and maximum](ArrayMinMax.java) — `findMinMax(int[])` returns `{minimum, maximum}` and rejects null/empty input.
+- [Reverse an array in place](ReverseArray.java) — `reverse(int[])` mutates the supplied array and rejects null; empty arrays are allowed.
 
 ## Question checklist (Easy → Medium)
 > These are the planned practice questions for this subtopic. A question is marked implemented only when its standalone Java file is committed here.
