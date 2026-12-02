@@ -46,4 +46,4 @@ Contribute only material you are entitled to distribute. Original code and text 
 
 ## Style
 
-Follow [Java Coding Standards](./JAVA-CODING-STANDARDS.md). For Markdown, use concise headings, descriptive links, readable tables, and avoid unnecessary decoration.
+Follow [Java Coding Standards](./JAVA-CODING-STANDARDS.md). Keep one statement per line, use normal indentation and braces, and avoid compressed one-line control flow. The report-only [Java Readability Audit](./scripts/audit_java_readability.py) flags heuristic candidates across every Java source file; review findings in context rather than treating them as automatic defects. For Markdown, use concise headings, descriptive links, readable tables, and avoid unnecessary decoration.
