@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Scanner;
 
 public class SubarraySumDivisibleByK {
+    // LeetCode signature: the problem constraints keep the answer within int.
     public static int subarraysDivByK(int[] numbers, int k) {
         if (numbers == null) {
             throw new IllegalArgumentException("Numbers must not be null.");
@@ -32,6 +33,31 @@ public class SubarraySumDivisibleByK {
         return Math.toIntExact(answer);
     }
 
+    // The console example keeps long input values and a long answer.
+    private static long subarraysDivByKLong(long[] numbers, int k) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("Numbers must not be null.");
+        }
+        if (k == 0) {
+            throw new IllegalArgumentException("k must not be zero.");
+        }
+
+        long divisor = Math.abs((long) k);
+        Map<Long, Long> remainderFrequency = new HashMap<>();
+        remainderFrequency.put(0L, 1L);
+
+        long prefixSum = 0;
+        long answer = 0;
+        for (long number : numbers) {
+            prefixSum = Math.addExact(prefixSum, number);
+            long remainder = Math.floorMod(prefixSum, divisor);
+            long previousCount = remainderFrequency.getOrDefault(remainder, 0L);
+            answer = Math.addExact(answer, previousCount);
+            remainderFrequency.put(remainder, Math.addExact(previousCount, 1));
+        }
+        return answer;
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int n = scanner.nextInt();
@@ -48,15 +74,15 @@ public class SubarraySumDivisibleByK {
             return;
         }
 
-        int[] numbers = new int[n];
+        long[] numbers = new long[n];
         for (int i = 0; i < n; i++) {
-            numbers[i] = scanner.nextInt();
+            numbers[i] = scanner.nextLong();
         }
 
         try {
-            System.out.println(subarraysDivByK(numbers, k));
+            System.out.println(subarraysDivByKLong(numbers, k));
         } catch (ArithmeticException exception) {
-            System.out.println("The result does not fit in an int value.");
+            System.out.println("The prefix sum or count exceeds the long range.");
         }
         scanner.close();
     }
