@@ -79,12 +79,12 @@ The problem IDs, titles and difficulty labels below were checked against the off
 
 | LeetCode problem | Difficulty | Repository source | Judge-signature note |
 |---|---|---|---|
-| [#98 Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | Medium | `ValidateBST.java` | Repository method is `isValid`; judge wrapper uses `isValidBST`. |
-| [#108 Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | Easy | `SortedArrayToBST.java` | Repository method takes `(values, low, high)`; judge wrapper calls it with the full range. |
+| [#98 Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | Medium | `ValidateBST.java` | `isValidBST(root)` delegates to the course `isValid` method; adapt the nested `Node` type. |
+| [#108 Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | Easy | `SortedArrayToBST.java` | `sortedArrayToBST(values)` calls `build` with the full range and returns `null` for an empty array. |
 | [#230 Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Medium | `KthSmallestBST.java` | `kthSmallest(root, k)` has the expected method name and result type; adapt the node type and class wrapper. |
-| [#700 Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/) | Easy | `SearchInBST.java` | `searchNode(root, key)` returns the matching subtree. The original `search` method remains as a boolean membership helper. |
-| [#701 Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/) | Medium | `InsertIntoBST.java` | `insert(root, key)` returns the updated root; rename in the judge wrapper. |
-| [#450 Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) | Medium | `DeleteFromBST.java` | `delete(root, key)` returns the updated root; rename in the judge wrapper. |
+| [#700 Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/) | Easy | `SearchInBST.java` | `searchBST(root, key)` returns the matching subtree; `searchNode` and the boolean `search` helper remain available. |
+| [#701 Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/) | Medium | `InsertIntoBST.java` | `insertIntoBST(root, key)` delegates to `insert` and returns the updated root. |
+| [#450 Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) | Medium | `DeleteFromBST.java` | `deleteNode(root, key)` delegates to `delete` and returns the updated root. |
 
 These files are course examples with their own nested Node classes, not ready-made `class Solution` submissions. A judge adapter must use the judge's TreeNode type and exact method name. The insert example ignores duplicates; LeetCode #701 guarantees the inserted value is new. The delete/search examples assume the strict-BST ordering rule.
 
