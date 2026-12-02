@@ -9,24 +9,54 @@ from pathlib import Path
 SKIP = {".git", ".gradle", ".idea", "build", "out", "target", "node_modules"}
 
 
-def code_only(line: str, in_block: bool) -> tuple[str, bool]:
-    """Blank comments and string/character literals before counting code punctuation."""
+def find_text_block_end(line: str, start: int) -> int | None:
+    """Find an unescaped Java text-block closing delimiter on this line."""
+    index = line.find('"""', start)
+    while index >= 0:
+        backslashes = 0
+        cursor = index - 1
+        while cursor >= 0 and line[cursor] == "\\\\":
+            backslashes += 1
+            cursor -= 1
+        if backslashes % 2 == 0:
+            return index
+        index = line.find('"""', index + 3)
+    return None
+
+
+def code_only(line: str, in_block: bool, in_text_block: bool) -> tuple[str, bool, bool]:
+    """Blank comments, strings and Java text blocks before counting code punctuation."""
     result: list[str] = []
     i = 0
     quote: str | None = None
     while i < len(line):
+        if in_text_block:
+            end = find_text_block_end(line, i)
+            if end is None:
+                return "".join(result), in_block, True
+            i = end + 3
+            in_text_block = False
+            result.append(" ")
+            continue
+
         if in_block:
             end = line.find("*/", i)
             if end < 0:
-                return "".join(result), True
+                return "".join(result), True, False
             i = end + 2
             in_block = False
             result.append(" ")
             continue
 
+        if line.startswith('"""', i):
+            in_text_block = True
+            i += 3
+            result.append(" ")
+            continue
+
         char = line[i]
         if quote is not None:
-            if char == "\\":
+            if char == "\\\\":
                 i += 2
                 continue
             if char == quote:
@@ -49,7 +79,7 @@ def code_only(line: str, in_block: bool) -> tuple[str, bool]:
 
         result.append(char)
         i += 1
-    return "".join(result), in_block
+    return "".join(result), in_block, in_text_block
 
 
 def remove_for_headers(code: str) -> str:
@@ -97,9 +127,10 @@ def inspect(path: Path, root: Path) -> dict:
     lines = text.splitlines()
     findings: list[dict] = []
     in_block = False
+    in_text_block = False
 
     for number, line in enumerate(lines, 1):
-        code, in_block = code_only(line, in_block)
+        code, in_block, in_text_block = code_only(line, in_block, in_text_block)
 
         if len(line) > 160:
             findings.append({"line": number, "kind": "very-long-line", "detail": str(len(line)) + " characters"})
