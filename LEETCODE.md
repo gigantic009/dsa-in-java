@@ -80,6 +80,13 @@ The following mappings were checked against official problem pages and the repos
 | 701 | Insert into a Binary Search Tree | BST | Medium | [InsertIntoBST.java](./15-Binary-Search-Trees/01-Part-A-Operations/InsertIntoBST.java) | Not independently verified | Included in 169,085 BST reference checks in PR #55 | Added `insertIntoBST`; nested `Node` still needs `TreeNode` adapter |
 | 450 | Delete Node in a BST | BST | Medium | [DeleteFromBST.java](./15-Binary-Search-Trees/01-Part-A-Operations/DeleteFromBST.java) | Not independently verified | Included in 169,085 BST reference checks in PR #55 | Added `deleteNode`; nested `Node` still needs `TreeNode` adapter |
 
+| 123 | [Best Time to Buy and Sell Stock III](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/) | Dynamic Programming | Hard | [LeetCode-123-BestTimeToBuyAndSellStockIII.java](./03-Arrays/LeetCode/Advanced/LeetCode-123-BestTimeToBuyAndSellStockIII.java) | Not independently verified | PR #68: 2,000 brute-force two-transaction comparisons | `maxProfit(int[])` matches; class wrapper required; CI pending |
+| 128 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | Hashing | Medium | [LeetCode-128-LongestConsecutiveSequence.java](./03-Arrays/LeetCode/Moderate/LeetCode-128-LongestConsecutiveSequence.java) | Not independently verified | PR #68: 5,000 sorted-reference comparisons incl. integer boundaries | `longestConsecutive(int[])` matches; class wrapper required; CI pending |
+| 136 | [Single Number](https://leetcode.com/problems/single-number/) | Bit Manipulation | Easy | [LeetCode-136-SingleNumber.java](./03-Arrays/LeetCode/Easy/LeetCode-136-SingleNumber.java) | Not independently verified | PR #68: 3,000 randomized pair/unique cases | `singleNumber(int[])` matches; class wrapper required; CI pending |
+| 152 | [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) | Dynamic Programming | Medium | [LeetCode-152-MaximumProductSubarray.java](./03-Arrays/LeetCode/Moderate/LeetCode-152-MaximumProductSubarray.java) | Not independently verified | PR #68: 5,000 brute-force subarray comparisons | `maxProduct(int[])` matches; class wrapper required; CI pending |
+| 154 | [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) | Binary Search | Hard | [LeetCode-154-FindMinimumInRotatedSortedArrayII.java](./03-Arrays/LeetCode/Advanced/LeetCode-154-FindMinimumInRotatedSortedArrayII.java) | Not independently verified | PR #68: 5,000 rotated-array comparisons with duplicates | `findMin(int[])` matches; class wrapper required; CI pending |
+| 179 | [Largest Number](https://leetcode.com/problems/largest-number/) | Greedy / Sorting | Medium | [LeetCode-179-LargestNumber.java](./03-Arrays/LeetCode/Moderate/LeetCode-179-LargestNumber.java) | Not independently verified | PR #68: 1,000 comparator/reference comparisons | `largestNumber(int[])` matches; class wrapper required; CI pending |
+
 ## Repository reconciliation
 Existing topic folders and branches contain additional practice and solutions. Their existence does not automatically mean they have been audited, tested or linked here. Reconcile them incrementally and retain evidence.
 
@@ -160,7 +167,7 @@ The following topics have matching implementation files in this repository. Thes
 | Rotate Image (#48) | [RotateMatrix90.java](./05-Two-D-Arrays/01-Matrix-Fundamentals/RotateMatrix90.java) | Path located; verification pending |
 | Reverse String (#344) | [ReverseString.java](./06-Strings/ReverseString.java) | Path located; verification pending |
 | Valid Palindrome (#125) | [ValidPalindrome.java](./06-Strings/ValidPalindrome.java) | Path located; verification pending |
-| Single Number (#136) | [SingleNumber.java](./07-Bit-Manipulation/02-Bitwise-Problem-Patterns/SingleNumber.java) | Path located; verification pending |
+| Single Number (#136) | [LeetCode-136-SingleNumber.java](./03-Arrays/LeetCode/Easy/LeetCode-136-SingleNumber.java) | `singleNumber(int[])` added in PR #68; 3,000 randomized pair/unique cases; class wrapper required; CI pending |
 | Power of Two (#231) | [PowerOfTwo.java](./07-Bit-Manipulation/02-Bitwise-Problem-Patterns/PowerOfTwo.java) | Path located; verification pending |
 | Linked List Cycle (#141) | [LinkedListCycle.java](./11-Linked-Lists/01-Part-A-Singly-Linked-List/LinkedListCycle.java) | Path located; verification pending |
 | Reverse Linked List (#206) | [ReverseLinkedList.java](./11-Linked-Lists/01-Part-A-Singly-Linked-List/ReverseLinkedList.java) | Path located; verification pending |
@@ -178,5 +185,6 @@ The following topics have matching implementation files in this repository. Thes
 | Merge Intervals (#56) | [MergeIntervals.java](./18-Greedy/02-Greedy-Problem-Patterns/MergeIntervals.java) | Reusable `merge` method; 20,000 Greedy reference comparisons |
 | Climbing Stairs (#70) | [ClimbingStairs.java](./20-Dynamic-Programming/02-Part-2-1D-DP/ClimbingStairs.java) | Path located; verification pending |
 | House Robber (#198) | [HouseRobber.java](./20-Dynamic-Programming/02-Part-2-1D-DP/HouseRobber.java) | Path located; verification pending |
+
 
 **Verification policy:** Mark a problem solution verified only after checking algorithm correctness, edge cases, and compiling/testing against a representative harness or judge. Company tags are omitted unless independently substantiated.
