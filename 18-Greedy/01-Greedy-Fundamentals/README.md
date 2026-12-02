@@ -22,7 +22,7 @@ An exchange argument often works like this:
 
 The implementation accepts start == end and treats touching endpoints as compatible. It sorts copied pairs, so the caller's arrays are unchanged.
 
-Time O(n log n); extra space O(n).
+Time O(n log n); extra space O(n). The implementation requires finite values, positive weights and a finite value/weight ratio. It computes the fraction before multiplying to avoid an intermediate product overflow, and throws if the accumulated result exceeds the double range.
 
 ## Fractional Knapsack
 
