@@ -55,11 +55,11 @@ Let V be vertices and E be edges.
 | Cycle detection | O(V + E) | O(V) |
 | Kahn topological sort | O(V + E) | O(V) |
 | Unweighted shortest path | O(V + E) | O(V) |
-| Dijkstra with a priority queue | O((V + E) log V) | O(V + E) |
+| Dijkstra with a lazy priority queue | O(V + E log(E + 1)) for multigraphs; O((V + E) log V) for simple graphs | O(V + E) worst case |
 | Bellman-Ford | O(VE) | O(V) |
 | Kruskal | O(E log E) | O(V + E) |
 
-## Checkpoint
+The Dijkstra implementation uses a lazy priority queue and accepts parallel edges. Each successful relaxation can add another queue entry, so a multigraph may hold O(E) entries. For a simple graph, E = O(V²), so log E = O(log V).\n\n## Checkpoint
 
 - [ ] Build an adjacency list and identify directed vs undirected edges.
 - [ ] Trace BFS queue contents and DFS recursion/stack state.
