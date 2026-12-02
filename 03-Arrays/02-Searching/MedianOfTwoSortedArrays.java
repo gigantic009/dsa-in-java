@@ -7,7 +7,19 @@
 import java.util.Scanner;
 
 public class MedianOfTwoSortedArrays {
+    private static boolean isSorted(int[] numbers) {
+        for (int i = 1; i < numbers.length; i++) {
+            if (numbers[i] < numbers[i - 1]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static double findMedian(int[] first, int[] second) {
+        if (first == null || second == null) {
+            throw new IllegalArgumentException("Input arrays must not be null");
+        }
         if (first.length == 0 && second.length == 0) {
             throw new IllegalArgumentException("At least one array must be non-empty");
         }
@@ -71,6 +83,11 @@ public class MedianOfTwoSortedArrays {
         for (int i = 0; i < n; i++) {
             first[i] = sc.nextInt();
         }
+        if (!isSorted(first)) {
+            System.out.println("First array must be sorted.");
+            sc.close();
+            return;
+        }
         int m = sc.nextInt();
         if (m < 0) {
             System.out.println("Array sizes must be non-negative");
@@ -81,7 +98,12 @@ public class MedianOfTwoSortedArrays {
         for (int i = 0; i < m; i++) {
             second[i] = sc.nextInt();
         }
-        if (n + m == 0) {
+        if (!isSorted(second)) {
+            System.out.println("Second array must be sorted.");
+            sc.close();
+            return;
+        }
+        if (n == 0 && m == 0) {
             System.out.println("Both arrays are empty");
             sc.close();
             return;

@@ -9,6 +9,34 @@
 import java.util.Scanner;
 
 public class SearchRotatedSortedArray {
+    public static int search(int[] numbers, int target) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("Array must not be null.");
+        }
+
+        int left = 0;
+        int right = numbers.length - 1;
+        while (left <= right) {
+            int middle = left + (right - left) / 2;
+            if (numbers[middle] == target) {
+                return middle;
+            }
+
+            if (numbers[left] <= numbers[middle]) {
+                if (numbers[left] <= target && target < numbers[middle]) {
+                    right = middle - 1;
+                } else {
+                    left = middle + 1;
+                }
+            } else if (numbers[middle] < target && target <= numbers[right]) {
+                left = middle + 1;
+            } else {
+                right = middle - 1;
+            }
+        }
+        return -1;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
@@ -23,36 +51,7 @@ public class SearchRotatedSortedArray {
         }
         int target = sc.nextInt();
 
-        // Binary search works by identifying the sorted half at each iteration.
-        int left = 0;
-        int right = n - 1;
-        int answer = -1;
-        while (left <= right) {
-            int middle = left + (right - left) / 2;
-            if (numbers[middle] == target) {
-                answer = middle;
-                break;
-            }
-
-            // With distinct values, at least one half is sorted normally.
-            if (numbers[left] <= numbers[middle]) {
-                // The left half is sorted; check whether target lies within its bounds.
-                if (numbers[left] <= target && target < numbers[middle]) {
-                    right = middle - 1;
-                } else {
-                    // Otherwise discard the left half and search the other half.
-                    left = middle + 1;
-                }
-            } else {
-                // The rotation pivot is in the left half, so the right half is sorted.
-                if (numbers[middle] < target && target <= numbers[right]) {
-                    left = middle + 1;
-                } else {
-                    right = middle - 1;
-                }
-            }
-        }
-        System.out.println(answer);
+        System.out.println(search(numbers, target));
         sc.close();
     }
 }
