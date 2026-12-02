@@ -7,7 +7,7 @@ Thank you for helping improve this Java DSA learning repository. Contributions s
 - Check the existing module structure and related guide.
 - Search for a similar implementation to avoid duplicate lessons.
 - Prefer a focused change over a large unrelated refactor.
-- Do not copy proprietary workbook/course material, protected question-bank selections, or attribution metadata. Use public problem statements and independently write explanations and code.
+- Do not copy proprietary workbook/course material or protected question-bank selections. If third-party material is lawfully included, preserve its required attribution and notices; never remove attribution to make it appear original. Use public problem statements and independently write explanations and code.
 - Do not invent problem IDs, platform links, company tags, complexity claims or test results.
 
 ## Java example checklist
@@ -42,7 +42,7 @@ Thank you for helping improve this Java DSA learning repository. Contributions s
 
 ## Licensing and provenance
 
-Contribute only material you are entitled to distribute. Original code and text are governed by the repository's [LICENSE](./LICENSE). Third-party content must not be copied into the repository without permission and a compatible licence; linking to an official public problem statement is preferred. Company tags should indicate a defensible association with a problem, not identify a resource provider.
+Contribute only material you are entitled to distribute. Original code and text are governed by the repository's [LICENSE](./LICENSE). Third-party content must not be copied into the repository without permission and a compatible licence; linking to an official public problem statement is preferred. When inclusion is permitted, retain all required author credits, copyright notices, source links, licence terms and modification notices. If provenance or redistribution rights are unclear, do not copy the material; preserve the source reference and record the unresolved rights question. Company tags should indicate a defensible association with a problem, not identify a resource provider.
 
 ## Style
 
