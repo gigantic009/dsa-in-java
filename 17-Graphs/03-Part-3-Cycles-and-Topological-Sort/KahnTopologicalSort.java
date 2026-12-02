@@ -38,6 +38,7 @@ public class KahnTopologicalSort {
             }
         }
 
+        // An empty graph has a valid empty order; only a partial order means a cycle.
         if (order.size() != vertices) {
             throw new IllegalArgumentException("Graph contains a directed cycle.");
         }
