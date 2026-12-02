@@ -1,6 +1,8 @@
 import java.util.Arrays;
 
-/** Assigns at most one cookie to each child, maximizing satisfied children. */
+/** Assigns at most one cookie to each child, maximizing satisfied children.
+ * LeetCode: 455 - Assign Cookies (Easy).
+ */
 public class AssignCookies {
     // Time: O(n log n + m log m); auxiliary space: O(n + m) for sorted copies.
     public static int count(int[] greed, int[] cookies) {
@@ -38,7 +40,7 @@ public class AssignCookies {
         return child;
     }
 
-    public static void main(String[] args) {
+    // LeetCode method name; count remains available for the course example.\n    public static int findContentChildren(int[] greed, int[] cookies) {\n        return count(greed, cookies);\n    }\n\n    public static void main(String[] args) {
         System.out.println(count(new int[]{1, 2, 3}, new int[]{1, 1})); // 1
     }
 }
