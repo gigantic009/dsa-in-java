@@ -58,4 +58,8 @@ public class InsertIntoBST {
         inorder(root); // Expected: 2 3 4 5 6 7 8
         System.out.println();
     }
+    public static Node insertIntoBST(Node root, int key) {
+        return insert(root, key);
+    }
+
 }
