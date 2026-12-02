@@ -59,7 +59,7 @@ For first = [1, 3] and second = [2, 4], a valid partition has left values [1, 2]
 Some files here are console demonstrations rather than the canonical judge wrappers:
 - #4 Median of Two Sorted Arrays — canonical mapping in the LeetCode Advanced folder; this file demonstrates the same partition algorithm.
 - #31 Next Permutation — this file exposes the `nextPermutation` method; check the LeetCode folder for the canonical wrapper.
-- #33 Search in Rotated Sorted Array — the dedicated judge mapping is in the Searching and Sorting module.
+- #33 Search in Rotated Sorted Array — the dedicated judge wrapper is `../LeetCode/Moderate/LeetCode-33-SearchInRotatedSortedArray.java`.
 - #75 Sort Colors — this file demonstrates the Dutch National Flag method.
 - #154 Find Minimum in Rotated Sorted Array II — this file handles duplicates; the canonical judge mapping is in the LeetCode Advanced folder.
 
