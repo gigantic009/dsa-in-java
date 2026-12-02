@@ -1,6 +1,7 @@
-// Find a majority element using divide-and-conquer.
-// Time Complexity: O(n log n) — candidate comparison/counting across recursive levels.
-// Space Complexity: O(log n) recursion stack.
+// Find a strict majority element using divide and conquer.
+// Time Complexity: O(n log n) | Auxiliary Space: O(log n) recursion stack.
+import java.util.Scanner;
+
 public class MajorityElementDivideConquer {
     private static int candidate(int[] a, int left, int right) {
         if (left == right) {
@@ -16,7 +17,9 @@ public class MajorityElementDivideConquer {
         }
 
         // Count both candidates across the combined range.
-        int countX = 0, countY = 0;
+        int countX = 0;
+        int countY = 0;
+
         for (int i = left; i <= right; i++) {
             if (a[i] == x) {
                 countX++;
@@ -31,7 +34,7 @@ public class MajorityElementDivideConquer {
 
     public static int majority(int[] a) {
         if (a == null || a.length == 0) {
-            throw new IllegalArgumentException("Array must not be empty");
+            throw new IllegalArgumentException("Array must not be empty.");
         }
 
         int value = candidate(a, 0, a.length - 1);
@@ -45,12 +48,47 @@ public class MajorityElementDivideConquer {
         }
 
         if (count <= a.length / 2) {
-            throw new IllegalArgumentException("Array has no majority element");
+            throw new IllegalArgumentException("Array has no majority element.");
         }
+
         return value;
     }
 
     public static void main(String[] args) {
-        System.out.println(majority(new int[]{2, 2, 1, 2, 3, 2, 2}));
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        if (!scanner.hasNextInt()) {
+            System.out.println("Array size must be an integer.");
+            scanner.close();
+            return;
+        }
+
+        int n = scanner.nextInt();
+        if (n <= 0) {
+            System.out.println("Array size must be positive.");
+            scanner.close();
+            return;
+        }
+
+        int[] numbers = new int[n];
+        System.out.println("Enter array elements:");
+
+        for (int i = 0; i < n; i++) {
+            if (!scanner.hasNextInt()) {
+                System.out.println("Every array element must be an integer.");
+                scanner.close();
+                return;
+            }
+            numbers[i] = scanner.nextInt();
+        }
+
+        try {
+            System.out.println("Majority element: " + majority(numbers));
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+        }
+
+        scanner.close();
     }
 }
