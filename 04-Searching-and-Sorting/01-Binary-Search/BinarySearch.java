@@ -15,7 +15,9 @@ public class BinarySearch {
 
         while (low <= high) {                 // Continue while the range is not empty.
             int mid = low + (high - low) / 2; // Middle index; avoids potential overflow.
-            if (nums[mid] == target) return mid; // Found: return its index.
+            if (nums[mid] == target) {
+                return mid; // Found: return its index.
+            }
 
             if (nums[mid] < target) {
                 low = mid + 1;                // Target can only be in the right half.
