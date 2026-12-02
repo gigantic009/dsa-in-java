@@ -1,5 +1,10 @@
 import java.util.Scanner;
 
+/**
+ * Computes x^n with exponentiation by squaring.
+ * Throws ArithmeticException when the exact result does not fit in a long.
+ * Time: O(log n); recursive stack: O(log n).
+ */
 public class FastPower {
     public static long power(long x, int n) {
         if (n < 0) {
@@ -11,12 +16,12 @@ public class FastPower {
             return 1;
         }
 
-        // Compute x^(n/2) once, then reuse it to reduce recursive calls.
-        // long arithmetic may overflow for large powers; Java does not detect it.
+        // Compute x^(n/2) once, then reuse it for both halves.
         long half = power(x, n / 2);
+        long squared = Math.multiplyExact(half, half);
 
-        // Square the half-power; multiply by x once more for odd exponents.
-        return n % 2 == 0 ? half * half : x * half * half;
+        // An odd exponent has one extra factor of x.
+        return n % 2 == 0 ? squared : Math.multiplyExact(x, squared);
     }
 
     public static void main(String[] args) {
@@ -34,7 +39,11 @@ public class FastPower {
             return;
         }
 
-        System.out.println(power(x, n));
+        try {
+            System.out.println(power(x, n));
+        } catch (ArithmeticException exception) {
+            System.out.println("The exact result does not fit in a long value.");
+        }
         sc.close();
     }
 }

@@ -19,7 +19,7 @@ The following are implemented Java examples in this repository. Source files var
 | Recursion | Factorial | [FactorialRecursion.java](09-Recursion/01-Part-A-Fundamentals/FactorialRecursion.java) | O(n) | O(n) |
 | Recursion | Fast power | [FastPower.java](09-Recursion/01-Part-A-Fundamentals/FastPower.java) | O(log n) | O(log n) |
 | Recursion | First occurrence in array | [FirstOccurrence.java](09-Recursion/01-Part-A-Fundamentals/FirstOccurrence.java) | O(n) | O(n) |
-| Recursion | Binary strings without adjacent 1s | [BinaryStrings.java](09-Recursion/02-Part-B-Patterns/BinaryStrings.java) | O(2ⁿ) upper bound | O(n) stack, excluding output |
+| Recursion | Binary strings without adjacent 1s | [BinaryStrings.java](09-Recursion/02-Part-B-Patterns/BinaryStrings.java) | O(n · F(n + 2)) including output construction | O(n) working stack; O(n · F(n + 2)) output |
 | Linked list | Reverse a singly linked list | [ReverseLinkedList.java](11-Linked-Lists/01-Part-A-Singly-Linked-List/ReverseLinkedList.java) | O(n) | O(1) |
 | Linked list | Find middle node | [MiddleOfLinkedList.java](11-Linked-Lists/01-Part-A-Singly-Linked-List/MiddleOfLinkedList.java) | O(n) | O(1) |
 | Stack | Valid parentheses | [ValidParentheses.java](12-Stacks/01-Part-A-Fundamentals/ValidParentheses.java) | O(n) | O(n) |

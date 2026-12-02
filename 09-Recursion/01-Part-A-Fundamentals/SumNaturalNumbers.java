@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 /**
  * Calculates the sum of the first n natural numbers using recursion.
+ * This O(n)-depth version is intended for small n; large inputs can exhaust the Java stack.
  */
 public class SumNaturalNumbers {
     /**
@@ -9,6 +10,7 @@ public class SumNaturalNumbers {
      *
      * @param n non-negative upper bound
      * @return sum of natural numbers from 1 through n (0 for n == 0)
+     * @throws IllegalArgumentException if n is negative
      */
     public static long sum(int n) {
         if (n < 0) {
