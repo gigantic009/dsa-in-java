@@ -17,7 +17,7 @@ Recursion solves a problem by calling the same method on a smaller instance. Eve
 7. [Recursive binary search](./RecursiveBinarySearch.java)
 8. [Fast power](./FastPower.java) — logarithmic recursion
 
-Naïve Fibonacci is capped at 40 because its call count grows exponentially. For larger inputs, use the [memoized Fibonacci example](../../20-Dynamic-Programming/01-Part-1-Fundamentals/FibonacciMemo.java), which runs in O(n) time.
+Naïve Fibonacci is capped at 40 because its call count grows exponentially. For n = 41..46, use the [memoized Fibonacci example](../../20-Dynamic-Programming/01-Part-1-Fundamentals/FibonacciMemo.java), which runs in O(n) time and returns `int`. It rejects n > 46 because F(47) exceeds the `int` range. To support larger results, change the memo table and return type to `long` (through F(92)) or use `BigInteger`.
 
 ## Call stack
 Each call keeps its local state until its child returns. Calls unwind in reverse order. Deep recursion can exhaust the stack.
