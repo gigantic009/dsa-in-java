@@ -2,6 +2,12 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Generates positional permutations by swapping each candidate into place.
+ * Duplicate input values can produce duplicate value lists; this method does not deduplicate.
+ * The input array is restored after generation.
+ * Time/output space: O(n * n!); recursive stack: O(n).
+ */
 public class PermutationsRecursion {
     public static List<List<Integer>> generate(int[] nums) {
         if (nums == null) {
