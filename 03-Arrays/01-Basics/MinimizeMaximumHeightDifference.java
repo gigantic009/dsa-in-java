@@ -68,7 +68,6 @@ public class MinimizeMaximumHeightDifference {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter the number of towers and k: ");
         if (!sc.hasNextInt()) {
             System.out.println("Array size must be an integer.");
             sc.close();
@@ -95,7 +94,6 @@ public class MinimizeMaximumHeightDifference {
         }
 
         int[] heights = new int[n];
-        System.out.println("Enter " + n + " non-negative heights:");
         for (int i = 0; i < n; i++) {
             if (!sc.hasNextInt()) {
                 System.out.println("Every tower height must be an integer.");
@@ -106,6 +104,7 @@ public class MinimizeMaximumHeightDifference {
         }
 
         try {
+            // Keep standard output limited to the numeric answer for valid input.
             System.out.println(minimizeDifference(heights, k));
         } catch (IllegalArgumentException exception) {
             System.out.println(exception.getMessage());
