@@ -1,4 +1,6 @@
-/** Change-making for customers paying $5, $10 or $20 for a $5 drink. */
+/** Change-making for customers paying $5, $10 or $20 for a $5 drink.
+ * LeetCode: 860 - Lemonade Change (Easy).
+ */
 public class LemonadeChange {
     // Time: O(n); auxiliary space: O(1).
     public static boolean canChange(int[] bills) {
@@ -35,7 +37,7 @@ public class LemonadeChange {
         return true;
     }
 
-    public static void main(String[] args) {
+    // LeetCode method name; canChange remains the descriptive course method.\n    public static boolean lemonadeChange(int[] bills) {\n        return canChange(bills);\n    }\n\n    public static void main(String[] args) {
         System.out.println(canChange(new int[]{5, 5, 5, 10, 20})); // true
     }
 }
