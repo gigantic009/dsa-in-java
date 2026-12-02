@@ -111,7 +111,12 @@ def inspect(path: Path, root: Path) -> dict:
             findings.append({"line": number, "kind": "trailing-whitespace", "detail": "trailing spaces or tabs"})
 
         control_match = re.search(r"\b(if|while|for)\s*\(", code)
-        if control_match:
+        is_do_while = (
+            control_match is not None
+            and control_match.group(1) == "while"
+            and code[:control_match.start()].rstrip().endswith("}")
+        )
+        if control_match and not is_do_while:
             open_index = code.find("(", control_match.start())
             close_index = matching_close(code, open_index)
             if close_index is not None:
@@ -120,7 +125,7 @@ def inspect(path: Path, root: Path) -> dict:
                     findings.append({"line": number, "kind": "one-line-control-block", "detail": "control-flow block is on one line"})
                 elif remainder and not remainder.startswith("{"):
                     findings.append({"line": number, "kind": "inline-control-statement", "detail": "control flow and statement share a line"})
-        elif re.search(r"\belse\s+(?!\{)\S", code):
+        elif not control_match and re.search(r"\belse\s+(?!\{)\S", code):
             findings.append({"line": number, "kind": "inline-control-statement", "detail": "else and its statement share a line"})
 
         if remove_for_headers(code).count(";") > 1:
