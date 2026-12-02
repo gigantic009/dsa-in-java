@@ -9,6 +9,35 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class ThreeWayPartition {
+    public static void partition(int[] numbers, int low, int high) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("Array must not be null.");
+        }
+        if (low > high) {
+            throw new IllegalArgumentException("low must not exceed high.");
+        }
+
+        int left = 0;
+        int middle = 0;
+        int right = numbers.length - 1;
+        while (middle <= right) {
+            if (numbers[middle] < low) {
+                int temp = numbers[left];
+                numbers[left] = numbers[middle];
+                numbers[middle] = temp;
+                left++;
+                middle++;
+            } else if (numbers[middle] > high) {
+                int temp = numbers[middle];
+                numbers[middle] = numbers[right];
+                numbers[right] = temp;
+                right--;
+            } else {
+                middle++;
+            }
+        }
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
@@ -29,33 +58,7 @@ public class ThreeWayPartition {
             return;
         }
 
-        /*
-         * Three-region invariant: [0,left) is below low, [left,middle) is
-         * in the allowed range, and (right,n) is above high.
-         * middle..right is the unclassified region.
-         */
-        int left = 0;
-        int middle = 0;
-        int right = n - 1;
-        while (middle <= right) {
-            if (numbers[middle] < low) {
-                // Move a small value into the left region; both pointers advance.
-                int temp = numbers[left];
-                numbers[left] = numbers[middle];
-                numbers[middle] = temp;
-                left++;
-                middle++;
-            } else if (numbers[middle] > high) {
-                // Move a large value into the right region; recheck the swapped value.
-                int temp = numbers[middle];
-                numbers[middle] = numbers[right];
-                numbers[right] = temp;
-                right--;
-            } else {
-                // The value belongs in the middle region, so classify it and advance.
-                middle++;
-            }
-        }
+        partition(numbers, low, high);
         System.out.println(Arrays.toString(numbers));
         sc.close();
     }
