@@ -83,7 +83,7 @@ The files above are standalone learning demonstrations. The table below records 
 ## Numeric-contract notes
 
 - **#238 Product of Array Except Self:** the judge-shaped method returns `int[]`. It counts zeros before multiplying, so two or more zeros return an all-zero array without overflowing an unused product. `Math.multiplyExact` makes an out-of-contract result explicit instead of silently wrapping.
-- **#974 Subarray Sums Divisible by K:** the reusable method converts k to a positive `long` divisor before using `Math.floorMod`. This handles negative k and `Integer.MIN_VALUE` without `Math.abs(int)` overflow.
+- **#974 Subarray Sums Divisible by K:** the judge method converts k to a positive `long` divisor before using `Math.floorMod`, handling negative k and `Integer.MIN_VALUE`. The console driver deliberately retains `long[]` input and a `long` result count, so values beyond int range and counts above `Integer.MAX_VALUE` are not truncated.
 
 ## Algorithm follow-up notes
 
