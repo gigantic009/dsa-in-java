@@ -78,3 +78,10 @@ The files above are standalone learning demonstrations. The table below records 
 - Difficulty labels follow the current LeetCode classifications; the repository uses **Moderate** for Medium and **Advanced** for Hard.
 - Only exact LeetCode problem matches are included. Similar-looking questions with different requirements remain in the main Arrays problem collection.
 - Files are intended to be standalone console programs. Class names use problem numbers to avoid naming collisions.
+
+
+## Algorithm follow-up notes
+
+- **#215 Kth Largest Element:** the current numbered example sorts the array in O(n log n). It is a valid introductory solution, but it does not address the problem's follow-up asking whether selection can be done without sorting. The separate Divide-and-Conquer QuickSelect example demonstrates the partition-based idea; adapt it to the judge signature and test it against duplicate-heavy inputs before submitting.
+- **#4 Median of Two Sorted Arrays:** the implementation searches the smaller array, giving O(log(min(n, m))) time, which is within the official O(log(m + n)) requirement.
+- **#154 Find Minimum in Rotated Sorted Array II:** duplicates can make the comparison inconclusive, so shrinking one endpoint at a time may take O(n) in the worst case. The source header records this rather than claiming unconditional logarithmic time.
