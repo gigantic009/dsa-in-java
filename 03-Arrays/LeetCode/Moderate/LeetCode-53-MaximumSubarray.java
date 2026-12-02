@@ -7,7 +7,10 @@
 import java.util.Scanner;
 
 class LeetCode53MaximumSubarray {
-    public static long maxSubarraySum(int[] numbers) {\n        if (numbers == null || numbers.length == 0) {\n            throw new IllegalArgumentException(\"Array must contain at least one element.\");\n        }
+    public static long maxSubarraySum(int[] numbers) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException(\"Array must contain at least one element.\");
+        }
         // Start with the first element so all-negative arrays work correctly.
         long currentSum = numbers[0];
         long maximumSum = numbers[0];
@@ -22,7 +25,12 @@ class LeetCode53MaximumSubarray {
         return maximumSum;
     }
 
-    // LeetCode method name and int return type; the problem constraints fit in int.\n    public static int maxSubArray(int[] numbers) {\n        return Math.toIntExact(maxSubarraySum(numbers));\n    }\n\n    public static void main(String[] args) {
+    // LeetCode method name and int return type; the problem constraints fit in int.
+    public static int maxSubArray(int[] numbers) {
+        return Math.toIntExact(maxSubarraySum(numbers));
+    }
+
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
         if (n <= 0) {
