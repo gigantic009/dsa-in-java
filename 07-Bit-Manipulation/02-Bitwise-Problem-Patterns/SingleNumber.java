@@ -22,6 +22,11 @@ public class SingleNumber {
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Enter array size: ");
+        if (!scanner.hasNextInt()) {
+            System.out.println("Array size must be an integer.");
+            scanner.close();
+            return;
+        }
         int n = scanner.nextInt();
 
         if (n <= 0) {
@@ -34,6 +39,11 @@ public class SingleNumber {
         System.out.println("Enter array elements (one value occurs once, others twice):");
 
         for (int i = 0; i < n; i++) {
+            if (!scanner.hasNextInt()) {
+                System.out.println("Every array element must be an integer.");
+                scanner.close();
+                return;
+            }
             nums[i] = scanner.nextInt();
         }
 

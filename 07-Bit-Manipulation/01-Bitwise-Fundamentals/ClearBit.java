@@ -20,9 +20,19 @@ public class ClearBit {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter an integer: ");
+        if (!sc.hasNextInt()) {
+            System.out.println("Input must be an integer.");
+            sc.close();
+            return;
+        }
         int number = sc.nextInt();
 
         System.out.print("Enter bit position (0-31): ");
+        if (!sc.hasNextInt()) {
+            System.out.println("Bit position must be an integer.");
+            sc.close();
+            return;
+        }
         int bit = sc.nextInt();
 
         if (bit < 0 || bit > 31) {
