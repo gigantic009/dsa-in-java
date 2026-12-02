@@ -80,6 +80,11 @@ The files above are standalone learning demonstrations. The table below records 
 - Files are intended to be standalone console programs. Class names use problem numbers to avoid naming collisions.
 
 
+## Numeric-contract notes
+
+- **#238 Product of Array Except Self:** the judge-shaped method returns `int[]`. It counts zeros before multiplying, so two or more zeros return an all-zero array without overflowing an unused product. `Math.multiplyExact` makes an out-of-contract result explicit instead of silently wrapping.
+- **#974 Subarray Sums Divisible by K:** the reusable method converts k to a positive `long` divisor before using `Math.floorMod`. This handles negative k and `Integer.MIN_VALUE` without `Math.abs(int)` overflow.
+
 ## Algorithm follow-up notes
 
 - **#215 Kth Largest Element:** the current numbered example sorts the array in O(n log n). It is a valid introductory solution, but it does not address the problem's follow-up asking whether selection can be done without sorting. The separate Divide-and-Conquer QuickSelect example demonstrates the partition-based idea; adapt it to the judge signature and test it against duplicate-heavy inputs before submitting.
