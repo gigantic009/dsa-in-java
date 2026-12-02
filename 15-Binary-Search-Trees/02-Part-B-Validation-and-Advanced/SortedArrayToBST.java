@@ -1,6 +1,7 @@
 /*
  * Problem: Convert a Sorted Array to a Height-Balanced BST
  * Difficulty: Easy
+ * LeetCode: 108 - Convert Sorted Array to Binary Search Tree
  * Interview practice: Divide-and-conquer tree construction.
  *
  * Assumption: The selected range is strictly increasing.

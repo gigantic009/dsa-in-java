@@ -1,6 +1,7 @@
 /*
  * Problem: Validate Binary Search Tree
  * Difficulty: Medium
+ * LeetCode: 98 - Validate Binary Search Tree
  * Interview practice: Recursive bounds technique.
  *
  * Duplicate values are not allowed in this strict BST.
