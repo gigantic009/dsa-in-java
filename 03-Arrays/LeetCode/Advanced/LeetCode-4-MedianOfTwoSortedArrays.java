@@ -68,6 +68,11 @@ class LeetCode4MedianOfTwoSortedArrays {
         throw new IllegalArgumentException("Arrays must be sorted");
     }
 
+    // LeetCode method name; findMedian remains available for the course example.
+    public static double findMedianSortedArrays(int[] first, int[] second) {
+        return findMedian(first, second);
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
