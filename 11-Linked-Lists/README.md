@@ -13,7 +13,7 @@ Insertion/deletion at a known node can be efficient, but accessing the kth eleme
 [Part A](01-Part-A-Singly-Linked-List/README.md): node design, traversal, insert, delete, search, length, reverse, middle, nth-from-end, merge and cycle detection.
 
 ## Part B — Doubly, circular and advanced
-[Part B](02-Part-B-Doubly-Circular-and-Advanced/README.md): previous pointers, circular invariants, insertion/deletion, intersections, palindrome and advanced list patterns.
+[Part B](02-Part-B-Doubly-Circular-and-Advanced/README.md): previous pointers, circular invariants, insertion/deletion and advanced list patterns.
 
 ## Pointer diagrams
 Before changing links, draw nodes and arrows. For reversal, preserve the next reference before overwriting it:
