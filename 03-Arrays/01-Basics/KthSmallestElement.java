@@ -9,6 +9,19 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class KthSmallestElement {
+    public static int findKthSmallest(int[] numbers, int k) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException("Array must not be empty.");
+        }
+        if (k < 1 || k > numbers.length) {
+            throw new IllegalArgumentException("k must be between 1 and the array length.");
+        }
+
+        int[] sortedNumbers = Arrays.copyOf(numbers, numbers.length);
+        Arrays.sort(sortedNumbers);
+        return sortedNumbers[k - 1];
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
@@ -28,10 +41,7 @@ public class KthSmallestElement {
             return;
         }
 
-        // Sorting places the values in ascending order.
-        Arrays.sort(numbers);
-        // The kth smallest value is at index k - 1 (zero-based indexing).
-        System.out.println(numbers[k - 1]);
+        System.out.println(findKthSmallest(numbers, k));
         sc.close();
     }
 }
