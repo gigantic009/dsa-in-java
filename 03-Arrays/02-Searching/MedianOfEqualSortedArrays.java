@@ -7,6 +7,41 @@
 import java.util.Scanner;
 
 public class MedianOfEqualSortedArrays {
+    public static double findMedian(int[] first, int[] second) {
+        if (first == null || second == null || first.length == 0
+                || first.length != second.length) {
+            throw new IllegalArgumentException("Arrays must be non-null, non-empty and equal in length.");
+        }
+        if (!isSorted(first) || !isSorted(second)) {
+            throw new IllegalArgumentException("Both arrays must be sorted.");
+        }
+
+        int n = first.length;
+        int firstIndex = 0;
+        int secondIndex = 0;
+        int previous = 0;
+        int current = 0;
+        for (int count = 0; count <= n; count++) {
+            previous = current;
+            if (firstIndex < n
+                    && (secondIndex >= n || first[firstIndex] <= second[secondIndex])) {
+                current = first[firstIndex++];
+            } else {
+                current = second[secondIndex++];
+            }
+        }
+        return ((long) previous + current) / 2.0;
+    }
+
+    private static boolean isSorted(int[] numbers) {
+        for (int i = 1; i < numbers.length; i++) {
+            if (numbers[i] < numbers[i - 1]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
@@ -24,28 +59,7 @@ public class MedianOfEqualSortedArrays {
             second[i] = sc.nextInt();
         }
 
-        // Merge only until the middle pair is reached; storing a merged array is unnecessary.
-        int firstIndex = 0;
-        int secondIndex = 0;
-        int previous = 0;
-        int current = 0;
-        // For two arrays of length n, the combined middle positions are n - 1 and n.
-        for (int count = 0; count <= n; count++) {
-            previous = current;
-            // Select the smaller next value, handling exhaustion of either array.
-            if (firstIndex < n
-                    && (secondIndex >= n
-                    || first[firstIndex] <= second[secondIndex])) {
-                current = first[firstIndex];
-                firstIndex++;
-            } else {
-                current = second[secondIndex];
-                secondIndex++;
-            }
-        }
-        // The combined length is 2n (even), so average its two middle values.
-        double median = ((long) previous + current) / 2.0;
-        System.out.println(median);
+        System.out.println(findMedian(first, second));
         sc.close();
     }
 }
