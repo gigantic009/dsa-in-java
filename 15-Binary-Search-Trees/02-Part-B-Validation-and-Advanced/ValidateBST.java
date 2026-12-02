@@ -39,4 +39,8 @@ public class ValidateBST {
         return check(root.left, lower, root.value)
                 && check(root.right, root.value, upper);
     }
+    public static boolean isValidBST(Node root) {
+        return isValid(root);
+    }
+
 }

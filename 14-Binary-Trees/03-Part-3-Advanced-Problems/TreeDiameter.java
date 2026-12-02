@@ -55,4 +55,8 @@ public class TreeDiameter {
 
         System.out.println("Diameter: " + diameter(root));
     }
+    public static int diameterOfBinaryTree(Node root) {
+        return diameter(root);
+    }
+
 }

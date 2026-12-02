@@ -77,4 +77,8 @@ public class DeleteFromBST {
         inorder(root);          // Expected: 2 3 4 6 7 8
         System.out.println();
     }
+    public static Node deleteNode(Node root, int key) {
+        return delete(root, key);
+    }
+
 }

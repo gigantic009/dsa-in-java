@@ -56,4 +56,8 @@ public class LevelOrderTraversal {
 
         return result;
     }
+    public static List<List<Integer>> levelOrder(Node root) {
+        return levels(root);
+    }
+
 }

@@ -36,4 +36,8 @@ public class InvertBinaryTree {
 
         return root;
     }
+    public static Node invertTree(Node root) {
+        return invert(root);
+    }
+
 }

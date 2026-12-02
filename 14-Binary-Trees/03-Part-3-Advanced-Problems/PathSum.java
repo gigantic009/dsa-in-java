@@ -41,4 +41,8 @@ public class PathSum {
         return exists(root.left, remainingTarget)
                 || exists(root.right, remainingTarget);
     }
+    public static boolean hasPathSum(Node root, int targetSum) {
+        return exists(root, targetSum);
+    }
+
 }

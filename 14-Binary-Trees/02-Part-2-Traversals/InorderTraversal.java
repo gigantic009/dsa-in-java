@@ -49,4 +49,8 @@ public class InorderTraversal {
 
         return result;
     }
+    public static List<Integer> inorderTraversal(Node root) {
+        return traverse(root);
+    }
+
 }

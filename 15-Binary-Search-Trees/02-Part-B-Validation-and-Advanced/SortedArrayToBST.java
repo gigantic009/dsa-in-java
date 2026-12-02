@@ -111,4 +111,14 @@ public class SortedArrayToBST {
 
         sc.close();
     }
+    public static Node sortedArrayToBST(int[] values) {
+        if (values == null) {
+            throw new IllegalArgumentException("Array cannot be null.");
+        }
+        if (values.length == 0) {
+            return null;
+        }
+        return build(values, 0, values.length - 1);
+    }
+
 }
