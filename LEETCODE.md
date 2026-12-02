@@ -44,7 +44,7 @@ This index is a curated practice roadmap, not a claim that every listed problem 
 | Tries | Implement Trie | Word Search II |
 | Range queries | Range Sum / Segment Tree implementation | Lazy propagation; Fenwick Tree |
 
-## Verified solution ledger
+## LeetCode mapping and verification ledger
 
 The following mappings were checked against official problem pages and the repository source paths on 2026-12-02. “Mapping verified” is deliberately separate from “Repo verified”: several source files still need dedicated tests or a judge adapter. Company attribution is left unverified unless independently substantiated.
 
