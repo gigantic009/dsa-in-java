@@ -53,7 +53,12 @@ public class TopKFrequent {
         return result;
     }
 
-    // LeetCode method name; topK remains available for the course example.\n    public static int[] topKFrequent(int[] numbers, int k) {\n        return topK(numbers, k);\n    }\n\n    public static void main(String[] args) {
+    // LeetCode method name; topK remains available for the course example.
+    public static int[] topKFrequent(int[] numbers, int k) {
+        return topK(numbers, k);
+    }
+
+    public static void main(String[] args) {
         int[] numbers = {1, 1, 1, 2, 2, 3};
         int[] result = topK(numbers, 2);
         for (int value : result) {
