@@ -3,10 +3,12 @@
  * Difficulty: Easy
  * Interview practice: Divide-and-conquer tree construction.
  *
- * Assumption: The input is sorted and contains distinct values.
- * Time: O(n).
+ * Assumption: The selected range is strictly increasing.
+ * Time: O(n) for the full array.
  * Recursion space: O(log n) for the balanced result.
  */
+
+import java.util.Scanner;
 
 public class SortedArrayToBST {
 
@@ -20,7 +22,31 @@ public class SortedArrayToBST {
         }
     }
 
+    /**
+     * Builds a height-balanced BST from the inclusive range [low, high].
+     * An empty range is represented by low == high + 1.
+     */
     public static Node build(int[] values, int low, int high) {
+        if (values == null) {
+            throw new IllegalArgumentException("Input array must not be null.");
+        }
+
+        if (low < 0 || low > values.length
+                || high < -1 || high >= values.length
+                || (low > high && low != high + 1)) {
+            throw new IllegalArgumentException("Invalid array range.");
+        }
+
+        for (int i = low + 1; i <= high; i++) {
+            if (values[i] <= values[i - 1]) {
+                throw new IllegalArgumentException("The selected range must be strictly increasing.");
+            }
+        }
+
+        return buildRange(values, low, high);
+    }
+
+    private static Node buildRange(int[] values, int low, int high) {
         if (low > high) {
             return null;
         }
@@ -29,13 +55,13 @@ public class SortedArrayToBST {
         int middle = low + (high - low) / 2;
         Node root = new Node(values[middle]);
 
-        root.left = build(values, low, middle - 1);
-        root.right = build(values, middle + 1, high);
+        root.left = buildRange(values, low, middle - 1);
+        root.right = buildRange(values, middle + 1, high);
 
         return root;
     }
 
-    // Inorder traversal should reproduce the original sorted array.
+    // Inorder traversal should reproduce the original sorted range.
     static void inorder(Node root) {
         if (root == null) {
             return;
@@ -47,10 +73,41 @@ public class SortedArrayToBST {
     }
 
     public static void main(String[] args) {
-        int[] values = {1, 2, 3, 4, 5, 6, 7};
+        Scanner sc = new Scanner(System.in);
 
-        Node root = build(values, 0, values.length - 1);
-        inorder(root); // Expected: 1 2 3 4 5 6 7
-        System.out.println();
+        System.out.print("Enter the number of sorted values: ");
+        if (!sc.hasNextInt()) {
+            System.out.println("Array size must be an integer.");
+            sc.close();
+            return;
+        }
+
+        int n = sc.nextInt();
+        if (n < 0) {
+            System.out.println("Array size must be non-negative.");
+            sc.close();
+            return;
+        }
+
+        int[] values = new int[n];
+        System.out.println("Enter " + n + " strictly increasing values:");
+        for (int i = 0; i < n; i++) {
+            if (!sc.hasNextInt()) {
+                System.out.println("Every array value must be an integer.");
+                sc.close();
+                return;
+            }
+            values[i] = sc.nextInt();
+        }
+
+        try {
+            Node root = build(values, 0, values.length - 1);
+            inorder(root);
+            System.out.println();
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+        }
+
+        sc.close();
     }
 }
