@@ -1,6 +1,6 @@
 /*
- * Problem: Rearrange an array so positive and negative values alternate.
- * Start with a positive value. If one type has extra values, place them at the end.
+ * Problem: Rearrange an array so non-negative and negative values alternate.
+ * Start with a non-negative value. Zero is treated as non-negative; extra values go at the end.
  * LeetCode: Not available
  * Time: O(n) | Auxiliary space: O(n)
  */
@@ -11,6 +11,10 @@ import java.util.Scanner;
 
 public class AlternatingPositiveNegative {
     public static void rearrange(int[] numbers) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("Input array must not be null.");
+        }
+
         // Separate values so alternating placement does not lose either group.
         List<Integer> positiveNumbers = new ArrayList<>();
         List<Integer> negativeNumbers = new ArrayList<>();
@@ -53,6 +57,12 @@ public class AlternatingPositiveNegative {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
+        if (n < 0) {
+            System.out.println("Array size must be non-negative.");
+            sc.close();
+            return;
+        }
+
         int[] numbers = new int[n];
         for (int i = 0; i < n; i++) {
             numbers[i] = sc.nextInt();
