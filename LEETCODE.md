@@ -134,6 +134,12 @@ These IDs and titles are provided as a starter practice list. The list is not a 
 | DP | 300 | [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) | Medium |
 | DP | 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | Medium |
 
+| Container With Most Water (#11) | [LeetCode-11-ContainerWithMostWater.java](./03-Arrays/LeetCode/Moderate/LeetCode-11-ContainerWithMostWater.java) | `maxArea(int[])` now matches the judge return type; 5,000 brute-force checks; wrapper required |
+| Trapping Rain Water (#42) | [LeetCode-42-TrappingRainWater.java](./03-Arrays/LeetCode/Advanced/LeetCode-42-TrappingRainWater.java) | `trap(int[])` now matches the judge return type; 5,000 brute-force checks; wrapper required |
+| Best Time to Buy and Sell Stock (#121) | [LeetCode-121-BestTimeToBuyAndSellStock.java](./03-Arrays/LeetCode/Easy/LeetCode-121-BestTimeToBuyAndSellStock.java) | `maxProfit(int[])` now matches the judge return type; 5,000 brute-force checks; wrapper required |
+| Product of Array Except Self (#238) | [LeetCode-238-ProductOfArrayExceptSelf.java](./03-Arrays/LeetCode/Moderate/LeetCode-238-ProductOfArrayExceptSelf.java) | `int[] productExceptSelf(int[])` now matches; 5,000 BigInteger reference checks; wrapper required |
+| Subarray Sums Divisible by K (#974) | [SubarraySumDivisibleByK.java](./03-Arrays/04-Subarrays-and-Prefix-Sum/SubarraySumDivisibleByK.java) | `subarraysDivByK(int[], int)` added; 5,009 brute-force/boundary checks; wrapper required |
+
 ### Personal tracking template
 
 Copy this table into your own notes as you work:
@@ -182,7 +188,7 @@ The following topics have matching implementation files in this repository. Thes
 | Group Anagrams (#49) | [GroupAnagrams.java](./16-Heaps-and-Hashing/01-Hashing/GroupAnagrams.java) | `groupAnagrams` alias merged in PR #58; lowercase a-z contract |
 | Kth Largest (#215) | [KthLargestElement.java](./16-Heaps-and-Hashing/02-Heaps-and-Priority-Queues/KthLargestElement.java) | `findKthLargest` alias merged in PR #58; heap implementation |
 | Top K Frequent (#347) | [TopKFrequent.java](./16-Heaps-and-Hashing/02-Heaps-and-Priority-Queues/TopKFrequent.java) | `topKFrequent` alias merged in PR #58; tie contract documented |
-| Median of Two Sorted Arrays (#4) | [LeetCode-4-MedianOfTwoSortedArrays.java](./03-Arrays/LeetCode/Advanced/LeetCode-4-MedianOfTwoSortedArrays.java) | `findMedianSortedArrays` alias merged in PR #58; 100,021 reference checks |
+| Median of Two Sorted Arrays (#4) | [LeetCode-4-MedianOfTwoSortedArrays.java](./03-Arrays/LeetCode/Advanced/LeetCode-4-MedianOfTwoSortedArrays.java) | `findMedianSortedArrays` alias; driver now checks `n == 0 && m == 0` without sum overflow and validates sorted input; 100,021 reference checks |
 | Maximum Subarray (#53) | [LeetCode-53-MaximumSubarray.java](./03-Arrays/LeetCode/Moderate/LeetCode-53-MaximumSubarray.java) | `maxSubArray` int adapter merged in PR #58 |
 | Find Duplicate Number (#287) | [FindDuplicateNPlusOne.java](./03-Arrays/05-Hashing-and-Frequency/FindDuplicateNPlusOne.java) | `findDuplicate` method matches; 5,000 reference checks |
 | Assign Cookies (#455) | [AssignCookies.java](./18-Greedy/01-Greedy-Fundamentals/AssignCookies.java) | `findContentChildren` alias merged in PR #56 |
