@@ -91,7 +91,7 @@ For n input positions, masks from 0 through `(1 << n) - 1` represent all `2^n` s
 
 1. Convert small positive integers to binary by hand.
 2. Check, set, clear and toggle bit positions 0, 1 and 31.
-3. Explain the difference between `>>` and `>>>`` using a negative integer.
+3. Explain the difference between `>>` and `>>>` using a negative integer.
 4. Count set bits for 0, 1, powers of two, -1 and Integer.MIN_VALUE.
 5. Test the power-of-two method with zero, negative values and Integer.MIN_VALUE.
 6. Generate subsets for an empty array, one element and three elements.
