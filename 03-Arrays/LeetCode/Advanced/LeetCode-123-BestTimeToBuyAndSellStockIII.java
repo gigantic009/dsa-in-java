@@ -17,6 +17,9 @@ class LeetCode123BestTimeToBuyAndSellStockIII {
         long secondSell = 0;
 
         for (int price : prices) {
+            if (price < 0) {
+                throw new IllegalArgumentException("Prices must be non-negative.");
+            }
             firstBuy = Math.max(firstBuy, -(long) price);
             firstSell = Math.max(firstSell, firstBuy + price);
             secondBuy = Math.max(secondBuy, firstSell - price);
@@ -28,21 +31,21 @@ class LeetCode123BestTimeToBuyAndSellStockIII {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int n = scanner.nextInt();
-        int[] prices = new int[n];
-        for (int i = 0; i < n; i++) {
-            prices[i] = scanner.nextInt();
-        }
-
         if (n < 0) {
             System.out.println("Array size must be non-negative.");
             scanner.close();
             return;
         }
+
         int[] prices = new int[n];
         for (int i = 0; i < n; i++) {
             prices[i] = scanner.nextInt();
         }
-        System.out.println(maxProfit(prices));
+        try {
+            System.out.println(maxProfit(prices));
+        } catch (IllegalArgumentException | ArithmeticException exception) {
+            System.out.println(exception.getMessage());
+        }
         scanner.close();
     }
 }
