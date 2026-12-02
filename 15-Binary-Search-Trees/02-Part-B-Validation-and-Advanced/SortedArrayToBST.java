@@ -8,6 +8,8 @@
  * Recursion space: O(log n) for the balanced result.
  */
 
+import java.util.Scanner;
+
 public class SortedArrayToBST {
 
     static class Node {
@@ -71,10 +73,41 @@ public class SortedArrayToBST {
     }
 
     public static void main(String[] args) {
-        int[] values = {1, 2, 3, 4, 5, 6, 7};
+        Scanner sc = new Scanner(System.in);
 
-        Node root = build(values, 0, values.length - 1);
-        inorder(root); // Expected: 1 2 3 4 5 6 7
-        System.out.println();
+        System.out.print("Enter the number of sorted values: ");
+        if (!sc.hasNextInt()) {
+            System.out.println("Array size must be an integer.");
+            sc.close();
+            return;
+        }
+
+        int n = sc.nextInt();
+        if (n < 0) {
+            System.out.println("Array size must be non-negative.");
+            sc.close();
+            return;
+        }
+
+        int[] values = new int[n];
+        System.out.println("Enter " + n + " strictly increasing values:");
+        for (int i = 0; i < n; i++) {
+            if (!sc.hasNextInt()) {
+                System.out.println("Every array value must be an integer.");
+                sc.close();
+                return;
+            }
+            values[i] = sc.nextInt();
+        }
+
+        try {
+            Node root = build(values, 0, values.length - 1);
+            inorder(root);
+            System.out.println();
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+        }
+
+        sc.close();
     }
 }
