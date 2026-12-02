@@ -46,7 +46,7 @@ DFS explores depth first, using recursion or a stack. BFS explores level by leve
 - Maximum depth counts nodes along the longest root-to-leaf path.
 - Tree diameter counts edges along the longest path between any two nodes.
 - Path Sum in this module checks root-to-leaf paths only.
-- Lowest Common Ancestor assumes both target node references exist in the tree.
+- Lowest Common Ancestor assumes both target node references exist in the tree and compares references by identity (`==`), not node values. Duplicate values are safe when the correct node objects are passed.
 
 ## Complexity
 
