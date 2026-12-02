@@ -1,6 +1,7 @@
 /*
  * Problem: Kth Smallest Element in a BST
  * Difficulty: Medium
+ * LeetCode: 230 - Kth Smallest Element in a BST
  * Interview practice: Inorder traversal pattern.
  *
  * Inorder visits BST values in increasing order.
