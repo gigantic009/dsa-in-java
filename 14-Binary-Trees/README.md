@@ -66,3 +66,18 @@ A traversal that visits every node takes O(n) time. Recursive traversal uses O(h
 ## Checkpoint
 
 Build a small tree, perform all four basic traversals, calculate its depth and node count, invert it, and solve a root-to-leaf path sum problem. State whether each answer counts nodes or edges.
+
+
+## LeetCode method-name adapters
+
+| Problem | Judge method | Course method |
+|---|---|---|
+| #94 Binary Tree Inorder Traversal | `inorderTraversal(Node)` | `traverse(Node)` |
+| #102 Binary Tree Level Order Traversal | `levelOrder(Node)` | `levels(Node)` |
+| #226 Invert Binary Tree | `invertTree(Node)` | `invert(Node)` |
+| #236 Lowest Common Ancestor | `lowestCommonAncestor(Node, Node, Node)` | `lca(Node, Node, Node)` |
+| #112 Path Sum | `hasPathSum(Node, int)` | `exists(Node, int)` |
+| #104 Maximum Depth | `maxDepth(Node)` | `maxDepth(Node)` |
+| #543 Diameter of Binary Tree | `diameterOfBinaryTree(Node)` | `diameter(Node)` |
+
+These aliases align method names and parameter order. The repository's nested `Node` type is not LeetCode's `TreeNode`; a submission still needs a wrapper/type adapter. This is not a claim that the files are ready to paste unchanged into the judge.
