@@ -12,17 +12,22 @@ public class TreeDiameter {
         int value;
         Node left;
         Node right;
-        Node(int value) { this.value = value; }
+
+        Node(int value) {
+            this.value = value;
+        }
     }
 
     // Returns subtree height in nodes and updates the best diameter in edges.
     private static int height(Node root, int[] bestDiameter) {
-        if (root == null) return 0;
+        if (root == null) {
+            return 0;
+        }
 
         int leftHeight = height(root.left, bestDiameter);
         int rightHeight = height(root.right, bestDiameter);
-        bestDiameter[0] = Math.max(bestDiameter[0], leftHeight + rightHeight);
 
+        bestDiameter[0] = Math.max(bestDiameter[0], leftHeight + rightHeight);
         return 1 + Math.max(leftHeight, rightHeight);
     }
 
