@@ -15,7 +15,9 @@ This index is a curated practice roadmap, not a claim that every listed problem 
 - **Understood:** studied a solution, not yet reproduced.
 - **Reproduced:** solved independently and tested.
 - **Mastered:** re-solved later and explained/solved a variation.
-- **Mapping verified:** official ID/title/difficulty and a repository source path were checked; this is not a claim of full correctness.\n- **Signature aligned:** the method name, parameter types and return type match the judge API after any documented adapter; a `Solution` wrapper may still be required.\n- **Repo verified:** solution file audited and representative correctness/edge-case test evidence recorded.
+- **Mapping verified:** official ID/title/difficulty and a repository source path were checked; this is not a claim of full correctness.
+- **Signature aligned:** the method name, parameter types and return type match the judge API after any documented adapter; a `Solution` wrapper may still be required.
+- **Repo verified:** solution file audited and representative correctness/edge-case test evidence recorded.
 
 ## Starter practice ladder (curated by topic)
 
