@@ -6,6 +6,10 @@ import java.util.Scanner;
 
 public class BinarySearch {
     public static int search(int[] arr, int target) {
+        if (arr == null) {
+            throw new IllegalArgumentException("Array must not be null.");
+        }
+
         // The candidate range is inclusive: every index from left through right.
         int left = 0;
         int right = arr.length - 1;
@@ -45,6 +49,11 @@ public class BinarySearch {
         System.out.println("Enter sorted elements:");
         for (int i = 0; i < n; i++) {
             arr[i] = sc.nextInt();
+            if (i > 0 && arr[i] < arr[i - 1]) {
+                System.out.println("Array must be sorted in ascending order.");
+                sc.close();
+                return;
+            }
         }
 
         System.out.print("Target: ");
