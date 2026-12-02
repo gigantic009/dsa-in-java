@@ -87,3 +87,17 @@ The problem IDs, titles and difficulty labels below were checked against the off
 | [#450 Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) | Medium | `DeleteFromBST.java` | `delete(root, key)` returns the updated root; rename in the judge wrapper. |
 
 These files are course examples with their own nested Node classes, not ready-made `class Solution` submissions. A judge adapter must use the judge's TreeNode type and exact method name. The insert example ignores duplicates; LeetCode #701 guarantees the inserted value is new. The delete/search examples assume the strict-BST ordering rule.
+
+
+## LeetCode method-name adapters
+
+| Problem | Judge method | Course method |
+|---|---|---|
+| #98 Validate Binary Search Tree | `isValidBST(Node)` | `isValid(Node)` |
+| #108 Convert Sorted Array to BST | `sortedArrayToBST(int[])` | `build(int[], int, int)` |
+| #230 Kth Smallest Element in a BST | `kthSmallest(Node, int)` | `kthSmallest(Node, int)` |
+| #700 Search in a Binary Search Tree | `searchBST(Node, int)` | `searchNode(Node, int)` |
+| #701 Insert into a Binary Search Tree | `insertIntoBST(Node, int)` | `insert(Node, int)` |
+| #450 Delete Node in a BST | `deleteNode(Node, int)` | `delete(Node, int)` |
+
+The aliases preserve the original course methods. The repository's nested `Node` type differs from LeetCode's `TreeNode`, so a judge submission still needs a type/class wrapper. #108 returns `null` for an empty input array.
