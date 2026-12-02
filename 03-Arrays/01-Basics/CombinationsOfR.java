@@ -3,7 +3,7 @@
  * Combinations are selected by index, so equal values at different positions may
  * produce identical-looking output lines.
  * LeetCode: Not available
- * Time: O(C(n,r) * r) | Auxiliary space: O(r) for the current combination and recursion
+ * Time: O(1 + C(n,r) * r) | Auxiliary space: O(r + 1) for the current combination and recursion
  */
 
 import java.util.Scanner;
