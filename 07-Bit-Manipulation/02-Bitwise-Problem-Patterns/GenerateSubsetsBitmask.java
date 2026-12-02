@@ -37,6 +37,11 @@ public class GenerateSubsetsBitmask {
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Enter array size (at most 16 for bitmask enumeration): ");
+        if (!scanner.hasNextInt()) {
+            System.out.println("Array size must be an integer.");
+            scanner.close();
+            return;
+        }
         int n = scanner.nextInt();
 
         if (n < 0 || n > 16) {
@@ -49,6 +54,11 @@ public class GenerateSubsetsBitmask {
         System.out.println("Enter array elements:");
 
         for (int i = 0; i < n; i++) {
+            if (!scanner.hasNextInt()) {
+                System.out.println("Every array element must be an integer.");
+                scanner.close();
+                return;
+            }
             nums[i] = scanner.nextInt();
         }
 
