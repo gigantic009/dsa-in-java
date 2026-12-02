@@ -15,6 +15,10 @@
 - [Product except self](ProductOfArrayExceptSelf.java) — `productExceptSelf(int[])` uses prefix/suffix products, handles zero counts explicitly, and throws if a required result cannot fit in `long`; O(n) time/O(1) extra space excluding output. The canonical LeetCode #238 `int[]` solution is in the LeetCode folder.
 - [Three-way range partition](ThreeWayPartition.java) — `partition(int[], int, int)` places values below, within and above the inclusive range in O(n) time/O(1) extra space.
 - [Union and intersection of sorted arrays](UnionIntersectionSortedArrays.java) — `unionAndIntersection(int[], int[])` returns unique sorted results and rejects null or unsorted inputs; O(n + m) time.
+- [Move negative values to the front](MoveNegativesToOneSide.java) — `moveNegatives(int[])` uses an in-place partition; it is not stable, and runs in O(n) time/O(1) extra space.
+- [Product except self](ProductOfArrayExceptSelf.java) — `productExceptSelf(int[])` uses prefix/suffix products, handles zero counts explicitly, and throws if a required result cannot fit in `long`; O(n) time/O(1) extra space excluding output. The canonical LeetCode #238 `int[]` solution is in the LeetCode folder.
+- [Three-way range partition](ThreeWayPartition.java) — `partition(int[], int, int)` places values below, within and above the inclusive range in O(n) time/O(1) extra space.
+- [Union and intersection of sorted arrays](UnionIntersectionSortedArrays.java) — `unionAndIntersection(int[], int[])` returns unique sorted results and rejects null or unsorted inputs; O(n + m) time.
 
 ## Question checklist (Easy → Medium)
 > These are the planned practice questions for this subtopic. A question is marked implemented only when its standalone Java file is committed here.
@@ -34,6 +38,7 @@
 - [ ] Left rotate an array by k positions
 - [ ] Move all zeroes to the end (preserve order)
 - [x] Move negative values to one side — `MoveNegativesToOneSide.java`
+- [x] Move negative values to one side — `MoveNegativesToOneSide.java`
 - [ ] Remove duplicates from a sorted array (in-place)
 
 ### Medium
@@ -44,6 +49,8 @@
 - [ ] Leaders in an array
 - [x] Minimize the maximum height difference — `MinimizeMaximumHeightDifference.java`
 - [ ] Equilibrium index / pivot index
+- [x] Product of array except self — `ProductOfArrayExceptSelf.java`
+- [x] Three-way partition around an inclusive range — `ThreeWayPartition.java`
 - [x] Product of array except self — `ProductOfArrayExceptSelf.java`
 - [x] Three-way partition around an inclusive range — `ThreeWayPartition.java`
 
