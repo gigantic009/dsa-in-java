@@ -1,4 +1,6 @@
-/** Jump Game: determines if the last index is reachable. */
+/** Jump Game: determines if the last index is reachable.
+ * LeetCode: 55 - Jump Game (Medium).
+ */
 public class JumpGame {
     // Time: O(n); auxiliary space: O(1).
     public static boolean canReach(int[] jumps) {
@@ -27,6 +29,11 @@ public class JumpGame {
         }
 
         return true;
+    }
+
+    // LeetCode method name; canReach remains the descriptive course method.
+    public static boolean canJump(int[] jumps) {
+        return canReach(jumps);
     }
 
     public static void main(String[] args) {
