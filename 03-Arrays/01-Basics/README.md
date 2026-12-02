@@ -8,8 +8,13 @@
 
 ## Implemented solutions
 - [Find minimum and maximum](ArrayMinMax.java) — `findMinMax(int[])` returns `{minimum, maximum}` and rejects null/empty input.
+- [Second one-pass min/max example](FindMaximumMinimum.java) — exposes `findMinMax(int[])` and uses the same explicit single traversal in its console driver.
+- [Right rotate by one](CyclicallyRotateArrayByOne.java) — `rotateRightByOne(int[])` mutates the array in O(n) time and O(1) extra space; empty and single-element arrays are unchanged.
+- [Kth smallest and largest](FindKthMinMax.java) — `findKthMinMax(int[], int)` returns `{kthSmallest, kthLargest}` from one sorted copy; O(n log n) time and O(n) extra space.
+- [Kth largest by sorting](KthLargestElement.java) — `findKthLargest(int[], int)` is a standalone sorting demonstration; the canonical LeetCode #215 heap mapping is in `16-Heaps-and-Hashing`.
+- [Kth smallest by sorting](KthSmallestElement.java) — `findKthSmallest(int[], int)` is a standalone sorting demonstration.
 - [Reverse an array in place](ReverseArray.java) — `reverse(int[])` mutates the supplied array and rejects null; empty arrays are allowed.
-- [Alternate non-negative and negative values](AlternatingPositiveNegative.java) — preserves order within each group, treats zero as non-negative, and places any extras at the end; O(n) time and O(n) extra space.
+- [Alternate non-negative and negative values](AlternatingPositiveNegative.java) — `rearrange(int[])` preserves order within each group, treats zero as non-negative, and places any extras at the end; O(n) time and O(n) extra space.
 - [Minimize the maximum height difference](MinimizeMaximumHeightDifference.java) — `minimizeDifference(int[], int)` validates non-negative heights and k, sorts a copy, and checks each split; O(n log n) time and O(n) extra space.
 
 ## Question checklist (Easy → Medium)
@@ -26,10 +31,13 @@
 - [ ] Insert an element at a given index (shifting)
 - [ ] Delete an element at a given index (shifting)
 - [ ] Left rotate an array by one position
-- [ ] Right rotate an array by one position
+- [x] Right rotate an array by one position — `CyclicallyRotateArrayByOne.java`
 - [ ] Left rotate an array by k positions
 - [ ] Move all zeroes to the end (preserve order)
 - [ ] Remove duplicates from a sorted array (in-place)
+- [x] Find the kth smallest element — `KthSmallestElement.java`
+- [x] Find the kth largest element — `KthLargestElement.java`
+- [x] Find the kth smallest and kth largest together — `FindKthMinMax.java`
 
 ### Medium
 - [ ] Merge two sorted arrays
