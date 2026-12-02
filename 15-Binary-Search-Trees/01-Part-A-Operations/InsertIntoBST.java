@@ -1,6 +1,7 @@
 /*
  * Problem: Insert a Value into a Binary Search Tree
- * Difficulty: Easy
+ * Difficulty: Medium
+ * LeetCode: 701 - Insert into a Binary Search Tree
  * Interview practice: Standard BST operation.
  * Duplicate values are ignored.
  *
