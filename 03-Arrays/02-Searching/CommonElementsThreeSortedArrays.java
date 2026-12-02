@@ -9,63 +9,90 @@ import java.util.List;
 import java.util.Scanner;
 
 public class CommonElementsThreeSortedArrays {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] first = new int[n];
-        for (int i = 0; i < n; i++) {
-            first[i] = sc.nextInt();
+    public static List<Integer> findCommon(int[] first, int[] second, int[] third) {
+        if (first == null || second == null || third == null) {
+            throw new IllegalArgumentException("Input arrays must not be null.");
         }
-        int m = sc.nextInt();
-        int[] second = new int[m];
-        for (int i = 0; i < m; i++) {
-            second[i] = sc.nextInt();
-        }
-        int k = sc.nextInt();
-        int[] third = new int[k];
-        for (int i = 0; i < k; i++) {
-            third[i] = sc.nextInt();
+        if (!isSorted(first) || !isSorted(second) || !isSorted(third)) {
+            throw new IllegalArgumentException("All three arrays must be sorted.");
         }
 
-        // Each pointer advances only forward through its sorted array.
         int i = 0;
         int j = 0;
         int p = 0;
         List<Integer> common = new ArrayList<>();
-        while (i < n && j < m && p < k) {
-            // A value is common when all three current positions agree.
+        while (i < first.length && j < second.length && p < third.length) {
             if (first[i] == second[j] && second[j] == third[p]) {
                 int value = first[i];
-                // Keep the result unique even when input arrays contain duplicates.
-                if (common.isEmpty()
-                        || common.get(common.size() - 1) != value) {
+                if (common.isEmpty() || common.get(common.size() - 1) != value) {
                     common.add(value);
                 }
                 i++;
                 j++;
                 p++;
             } else {
-                /*
-                 * If the current values differ, the smallest current value cannot
-                 * match a larger value in another array. Skip its occurrences to
-                 * advance that array toward the other two pointers.
-                 */
-                int smallest = Math.min(
-                        first[i],
-                        Math.min(second[j], third[p])
-                );
-                while (i < n && first[i] == smallest) {
+                int smallest = Math.min(first[i], Math.min(second[j], third[p]));
+                while (i < first.length && first[i] == smallest) {
                     i++;
                 }
-                while (j < m && second[j] == smallest) {
+                while (j < second.length && second[j] == smallest) {
                     j++;
                 }
-                while (p < k && third[p] == smallest) {
+                while (p < third.length && third[p] == smallest) {
                     p++;
                 }
             }
         }
-        System.out.println(common);
+        return common;
+    }
+
+    private static boolean isSorted(int[] numbers) {
+        for (int i = 1; i < numbers.length; i++) {
+            if (numbers[i] < numbers[i - 1]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        if (n < 0) {
+            System.out.println("Array size must be non-negative.");
+            sc.close();
+            return;
+        }
+        int[] first = new int[n];
+        for (int i = 0; i < n; i++) {
+            first[i] = sc.nextInt();
+        }
+        int m = sc.nextInt();
+        if (m < 0) {
+            System.out.println("Array size must be non-negative.");
+            sc.close();
+            return;
+        }
+        int[] second = new int[m];
+        for (int i = 0; i < m; i++) {
+            second[i] = sc.nextInt();
+        }
+        int k = sc.nextInt();
+        if (k < 0) {
+            System.out.println("Array size must be non-negative.");
+            sc.close();
+            return;
+        }
+        int[] third = new int[k];
+        for (int i = 0; i < k; i++) {
+            third[i] = sc.nextInt();
+        }
+
+        try {
+            System.out.println(findCommon(first, second, third));
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+        }
         sc.close();
     }
 }
