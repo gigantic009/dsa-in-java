@@ -43,6 +43,37 @@ Company interview associations are intentionally omitted from this collection un
 | #123 | Best Time to Buy and Sell Stock III | [LeetCode-123-BestTimeToBuyAndSellStockIII.java](Advanced/LeetCode-123-BestTimeToBuyAndSellStockIII.java) |
 | #154 | [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) | [LeetCode-154-FindMinimumInRotatedSortedArrayII.java](Advanced/LeetCode-154-FindMinimumInRotatedSortedArrayII.java) |
 
+## Judge-signature compatibility
+
+The files above are standalone learning demonstrations. The table below records the Java method expected by the LeetCode judge and whether the repository file currently exposes a reusable method with that shape. A numbered class with a `main` method is not itself a judge-ready `Solution` submission.
+
+| ID | Expected LeetCode method | Current repository entry point |
+|---:|---|---|
+| #4 | `double findMedianSortedArrays(int[] nums1, int[] nums2)` | `findMedian(int[] first, int[] second)`; rename the method when adapting |
+| #11 | `int maxArea(int[] height)` | `long maxArea(int[] heights)`; the widened return type must be adapted to the judge's `int` contract |
+| #15 | `List<List<Integer>> threeSum(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
+| #31 | `void nextPermutation(int[] nums)` | Console-only; no reusable method |
+| #33 | `int search(int[] nums, int target)` | Console-only; no reusable method |
+| #42 | `int trap(int[] height)` | `long trap(int[] heights)`; the widened return type must be adapted |
+| #45 | `int jump(int[] nums)` | Console-only; no reusable method |
+| #53 | `int maxSubArray(int[] nums)` | `long maxSubarraySum(int[] numbers)`; rename and adapt the widened return type |
+| #56 | `int[][] merge(int[][] intervals)` | Console-only; no reusable method |
+| #75 | `void sortColors(int[] nums)` | Console-only; no reusable method |
+| #121 | `int maxProfit(int[] prices)` | `long maxProfit(int[] prices)`; the widened return type must be adapted |
+| #123 | `int maxProfit(int[] prices)` | Console-only; no reusable method |
+| #128 | `int longestConsecutive(int[] nums)` | Console-only; no reusable method |
+| #136 | `int singleNumber(int[] nums)` | Console-only; no reusable method |
+| #152 | `int maxProduct(int[] nums)` | Console-only; no reusable method |
+| #154 | `int findMin(int[] nums)` | Console-only; no reusable method |
+| #179 | `String largestNumber(int[] nums)` | Console-only; no reusable method |
+| #215 | `int findKthLargest(int[] nums, int k)` | Console-only; no reusable method |
+| #217 | `boolean containsDuplicate(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
+| #238 | `int[] productExceptSelf(int[] nums)` | `long[] productExceptSelf(int[] numbers)`; adapt the result type to the judge's `int[]` contract |
+| #287 | `int findDuplicate(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
+| #974 | `int subarraysDivByK(int[] nums, int k)` | Console-only; no reusable method |
+
+**How to use this table:** the expected signatures are the judge contract, not a claim that every repository file already implements that contract. For a direct submission, copy the algorithm into a `Solution` class, use the expected method name and types, and re-check the problem constraints before narrowing any `long` result. Console-only examples must first be refactored into a method. Variable names and the `static` modifier are not the important differences; class/method shape and return/parameter types are.
+
 ## Notes
 - Difficulty labels follow the current LeetCode classifications; the repository uses **Moderate** for Medium and **Advanced** for Hard.
 - Only exact LeetCode problem matches are included. Similar-looking questions with different requirements remain in the main Arrays problem collection.
