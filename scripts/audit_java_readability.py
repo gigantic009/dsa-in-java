@@ -15,7 +15,7 @@ def find_text_block_end(line: str, start: int) -> int | None:
     while index >= 0:
         backslashes = 0
         cursor = index - 1
-        while cursor >= 0 and line[cursor] == "\\\\":
+        while cursor >= 0 and line[cursor] == "\\":
             backslashes += 1
             cursor -= 1
         if backslashes % 2 == 0:
@@ -56,7 +56,7 @@ def code_only(line: str, in_block: bool, in_text_block: bool) -> tuple[str, bool
 
         char = line[i]
         if quote is not None:
-            if char == "\\\\":
+            if char == "\\":
                 i += 2
                 continue
             if char == quote:
@@ -128,9 +128,11 @@ def inspect(path: Path, root: Path) -> dict:
     findings: list[dict] = []
     in_block = False
     in_text_block = False
+    pending_do_blocks = 0
 
     for number, line in enumerate(lines, 1):
         code, in_block, in_text_block = code_only(line, in_block, in_text_block)
+        pending_do_blocks += len(re.findall(r"\bdo\s*\{", code))
 
         if len(line) > 160:
             findings.append({"line": number, "kind": "very-long-line", "detail": str(len(line)) + " characters"})
@@ -142,11 +144,15 @@ def inspect(path: Path, root: Path) -> dict:
             findings.append({"line": number, "kind": "trailing-whitespace", "detail": "trailing spaces or tabs"})
 
         control_match = re.search(r"\b(if|while|for)\s*\(", code)
-        is_do_while = (
-            control_match is not None
-            and control_match.group(1) == "while"
-            and code[:control_match.start()].rstrip().endswith("}")
-        )
+        is_do_while = False
+        if control_match and control_match.group(1) == "while":
+            prefix = code[:control_match.start()].rstrip()
+            same_line_do = re.search(r"\bdo\b.*\bwhile\s*\(", code) is not None
+            if same_line_do or (prefix.endswith("}") and pending_do_blocks > 0):
+                is_do_while = True
+                if pending_do_blocks > 0:
+                    pending_do_blocks -= 1
+
         if control_match and not is_do_while:
             open_index = code.find("(", control_match.start())
             close_index = matching_close(code, open_index)
