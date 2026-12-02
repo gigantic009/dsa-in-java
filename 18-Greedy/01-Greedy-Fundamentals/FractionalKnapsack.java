@@ -50,6 +50,7 @@ public class FractionalKnapsack {
 
             double amount = Math.min(capacity, item.weight);
             double ratio = item.value / item.weight;
+            // Multiply the amount by the ratio; do not divide amount by weight first.
             double addedValue = amount * ratio;
 
             if (!Double.isFinite(total + addedValue)) {
