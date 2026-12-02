@@ -1,0 +1,33 @@
+name: Java Readability Audit (report only)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'audit-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readability-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test readability scanner
+        run: python -m unittest discover -s tests -p "test_audit_java_readability.py"
+      - name: Generate advisory report
+        run: |
+          python scripts/audit_java_readability.py --root . --markdown "$GITHUB_STEP_SUMMARY" --json java-readability-report.json
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-readability-report
+          path: java-readability-report.json
