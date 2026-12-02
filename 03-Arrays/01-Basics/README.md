@@ -10,7 +10,7 @@
 - [Find minimum and maximum](ArrayMinMax.java) — `findMinMax(int[])` returns `{minimum, maximum}` and rejects null/empty input.
 - [Reverse an array in place](ReverseArray.java) — `reverse(int[])` mutates the supplied array and rejects null; empty arrays are allowed.
 - [Alternate non-negative and negative values](AlternatingPositiveNegative.java) — preserves order within each group, treats zero as non-negative, and places any extras at the end; O(n) time and O(n) extra space.
-- [Minimize the maximum height difference](MinimizeMaximumHeightDifference.java) — sorts the heights and checks each split; requires non-negative heights and k; O(n log n) time.
+- [Minimize the maximum height difference](MinimizeMaximumHeightDifference.java) — `minimizeDifference(int[], int)` validates non-negative heights and k, sorts a copy, and checks each split; O(n log n) time and O(n) extra space.
 
 ## Question checklist (Easy → Medium)
 > These are the planned practice questions for this subtopic. A question is marked implemented only when its standalone Java file is committed here.
