@@ -79,11 +79,15 @@ public class ProductOfArrayExceptSelf {
         for (int i = 0; i < n; i++) {
             numbers[i] = sc.nextInt();
         }
-        long[] answer = productExceptSelf(numbers);
-        for (long value : answer) {
-            System.out.print(value + " ");
+        try {
+            long[] answer = productExceptSelf(numbers);
+            for (long value : answer) {
+                System.out.print(value + " ");
+            }
+            System.out.println();
+        } catch (ArithmeticException exception) {
+            System.out.println("A required product does not fit in a long value.");
         }
-        System.out.println();
         sc.close();
     }
 }
