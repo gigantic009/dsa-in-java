@@ -41,9 +41,9 @@ Time: O(n log k). Extra space: O(k).
 
 First count each value with a HashMap. Then keep at most k candidates in a min-heap ordered by frequency. When the heap grows beyond k, remove its least frequent entry. At the end, the heap contains the k most frequent values.
 
-If two values have equal frequency, the comparator must define whether the output order matters. If the problem accepts any order among ties, tests should compare sets or normalize the result.
+LeetCode #347 guarantees that the answer is unique, so a tie that changes which values belong at the kth cutoff does not occur for valid inputs. The current example compares frequency only. For a general Top-K API where a tie can straddle the cutoff, add an explicit tie-breaker (for example, value ascending) and test the chosen membership rule. Comparing results as sets ignores output order; it does not make different tied memberships equivalent.
 
-With n input values and m distinct values, frequency counting is expected O(n); heap selection is O(m log k). Space is O(n + k) for the map and heap.
+With n input values and m distinct values, frequency counting is expected O(n); heap selection is O(m log k). Space is O(n + k) for the map and heap. This is the straightforward heap solution, but when k is close to m it can be O(n log n); the problem's follow-up asks for better than O(n log n), for which bucket grouping by frequency can achieve O(n) time.
 
 ## Complexity
 
