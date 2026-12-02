@@ -128,11 +128,35 @@ def inspect(path: Path, root: Path) -> dict:
     findings: list[dict] = []
     in_block = False
     in_text_block = False
-    pending_do_blocks = 0
+    brace_depth = 0
+    do_block_depths: list[int] = []
+    pending_do_keyword = False
+    closed_do_previous_line = False
 
     for number, line in enumerate(lines, 1):
         code, in_block, in_text_block = code_only(line, in_block, in_text_block)
-        pending_do_blocks += len(re.findall(r"\bdo\s*\{", code))
+        if pending_do_keyword and code.strip() and not code.lstrip().startswith("{"):
+            pending_do_keyword = False
+
+        do_close_positions: list[int] = []
+        for index, char in enumerate(code):
+            if char == "{":
+                brace_depth += 1
+                prefix = code[:index].rstrip()
+                opens_do_block = re.search(r"\bdo\s*$", prefix) is not None
+                if pending_do_keyword and not prefix:
+                    opens_do_block = True
+                if opens_do_block:
+                    do_block_depths.append(brace_depth)
+                    pending_do_keyword = False
+            elif char == "}":
+                if do_block_depths and brace_depth == do_block_depths[-1]:
+                    do_close_positions.append(index)
+                    do_block_depths.pop()
+                brace_depth -= 1
+
+        if re.fullmatch(r"\s*do\s*", code):
+            pending_do_keyword = True
 
         if len(line) > 160:
             findings.append({"line": number, "kind": "very-long-line", "detail": str(len(line)) + " characters"})
@@ -147,11 +171,12 @@ def inspect(path: Path, root: Path) -> dict:
         is_do_while = False
         if control_match and control_match.group(1) == "while":
             prefix = code[:control_match.start()].rstrip()
-            same_line_do = re.search(r"\bdo\b.*\bwhile\s*\(", code) is not None
-            if same_line_do or (prefix.endswith("}") and pending_do_blocks > 0):
+            close_index = len(prefix) - 1 if prefix.endswith("}") else -1
+            same_line_do = re.search(r"\bdo\b.*;\s*while\s*\(", code) is not None
+            if (close_index in do_close_positions
+                    or (closed_do_previous_line and not prefix)
+                    or same_line_do):
                 is_do_while = True
-                if pending_do_blocks > 0:
-                    pending_do_blocks -= 1
 
         if control_match and not is_do_while:
             open_index = code.find("(", control_match.start())
@@ -169,6 +194,11 @@ def inspect(path: Path, root: Path) -> dict:
             findings.append({"line": number, "kind": "multiple-statements", "detail": "multiple statement terminators on one line"})
         if re.search(r"\)\s*\{\s*\S", code):
             findings.append({"line": number, "kind": "inline-method-body", "detail": "declaration and body share a line"})
+
+        last_code_index = len(code.rstrip()) - 1
+        closed_do_previous_line = (
+            last_code_index >= 0 and last_code_index in do_close_positions
+        )
 
     if text and not text.endswith("\n"):
         findings.append({"line": max(1, len(lines)), "kind": "missing-final-newline", "detail": "missing final newline"})
