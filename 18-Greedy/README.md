@@ -37,7 +37,7 @@ For capacity 50 and items (value, weight) (60,10), (100,20), (120,30), the ratio
 
 **Why the ratio rule is safe:** if a solution uses weight from a lower-ratio item while a higher-ratio item is still available, exchanging the same weight for the higher-ratio item cannot reduce value. Repeating this exchange produces the greedy order. This proof depends on divisible items and positive weights; it does not prove the 0/1 knapsack rule.
 
-Time O(n log n); O(n) extra space for the sorted copy. The implementation rejects positive ratios that overflow or underflow to zero and checks whether the accumulated result exceeds the double range.
+Time O(n log n); O(n) extra space for the sorted copy. The implementation rejects positive ratios that overflow or underflow to zero, uses the stored value for a whole item and a safe fraction/ratio fallback for partial items, and checks whether the accumulated result exceeds the double range.
 
 ### Assign Cookies
 
