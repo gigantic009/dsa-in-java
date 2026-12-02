@@ -20,6 +20,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test readability scanner
+        run: python -m unittest discover -s tests -p "test_audit_java_readability.py"
       - name: Generate advisory report
         run: |
           python scripts/audit_java_readability.py --root . --markdown "$GITHUB_STEP_SUMMARY" --json java-readability-report.json
