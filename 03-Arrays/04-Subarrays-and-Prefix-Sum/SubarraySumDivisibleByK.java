@@ -1,50 +1,63 @@
 /*
- * Problem: Count the subarrays whose sum is divisible by k.
+ * Problem: Count subarrays whose sum is divisible by k.
  * LeetCode: #974
  * Time: O(n) average | Auxiliary space: O(n)
  */
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
 public class SubarraySumDivisibleByK {
+    public static int subarraysDivByK(int[] numbers, int k) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("Numbers must not be null.");
+        }
+        if (k == 0) {
+            throw new IllegalArgumentException("k must not be zero.");
+        }
+
+        long divisor = Math.abs((long) k);
+        Map<Long, Long> remainderFrequency = new HashMap<>();
+        remainderFrequency.put(0L, 1L);
+
+        long prefixSum = 0;
+        long answer = 0;
+        for (int number : numbers) {
+            prefixSum = Math.addExact(prefixSum, number);
+            long remainder = Math.floorMod(prefixSum, divisor);
+            long previousCount = remainderFrequency.getOrDefault(remainder, 0L);
+            answer = Math.addExact(answer, previousCount);
+            remainderFrequency.put(remainder, Math.addExact(previousCount, 1));
+        }
+        return Math.toIntExact(answer);
+    }
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int k = sc.nextInt();
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        int k = scanner.nextInt();
+
         if (n < 0) {
-            System.out.println("Array size must be non-negative");
-            sc.close();
+            System.out.println("Array size must be non-negative.");
+            scanner.close();
             return;
         }
         if (k == 0) {
-            System.out.println("k must be non-zero");
-            sc.close();
+            System.out.println("k must not be zero.");
+            scanner.close();
             return;
         }
 
-        /*
-         * The absolute divisor is computed in long to safely handle Integer.MIN_VALUE.
-         * If two prefix sums have the same remainder modulo k, their difference
-         * (the subarray between them) is divisible by k. Store how often each
-         * remainder has appeared to count all such endings in constant average time.
-         */
-        Map<Integer, Long> remainderFrequency = new HashMap<>();
-        // The empty prefix is needed to count subarrays beginning at index zero.
-        remainderFrequency.put(0, 1L);
-        long prefixSum = 0;
-        long answer = 0;
+        int[] numbers = new int[n];
         for (int i = 0; i < n; i++) {
-            prefixSum += sc.nextLong();
-            // Normalize the remainder so negative sums map to a non-negative key.
-            int remainder = (int) ((prefixSum % k + Math.abs((long) k)) % Math.abs((long) k));
-            long previousCount = remainderFrequency.getOrDefault(remainder, 0L);
-            // Each earlier prefix with this remainder creates a qualifying subarray.
-            answer += previousCount;
-            remainderFrequency.put(remainder, previousCount + 1);
+            numbers[i] = scanner.nextInt();
         }
-        System.out.println(answer);
-        sc.close();
+
+        try {
+            System.out.println(subarraysDivByK(numbers, k));
+        } catch (ArithmeticException exception) {
+            System.out.println("The result does not fit in an int value.");
+        }
+        scanner.close();
     }
 }
