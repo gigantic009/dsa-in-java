@@ -87,6 +87,12 @@ The following mappings were checked against official problem pages and the repos
 | 154 | [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) | Binary Search | Hard | [LeetCode-154-FindMinimumInRotatedSortedArrayII.java](./03-Arrays/LeetCode/Advanced/LeetCode-154-FindMinimumInRotatedSortedArrayII.java) | Not independently verified | PR #68: 5,000 rotated-array comparisons with duplicates | `findMin(int[])` matches; class wrapper required; CI pending |
 | 179 | [Largest Number](https://leetcode.com/problems/largest-number/) | Greedy / Sorting | Medium | [LeetCode-179-LargestNumber.java](./03-Arrays/LeetCode/Moderate/LeetCode-179-LargestNumber.java) | Not independently verified | PR #68: 1,000 comparator/reference comparisons | `largestNumber(int[])` matches; class wrapper required; CI pending |
 
+| 11 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | Two Pointers | Medium | [LeetCode-11-ContainerWithMostWater.java](./03-Arrays/LeetCode/Moderate/LeetCode-11-ContainerWithMostWater.java) | Not independently verified | PR #70: 5,000 brute-force area comparisons | `int maxArea(int[])` matches; class wrapper required; CI pending |
+| 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Two Pointers | Hard | [LeetCode-42-TrappingRainWater.java](./03-Arrays/LeetCode/Advanced/LeetCode-42-TrappingRainWater.java) | Not independently verified | PR #70: 5,000 brute-force water comparisons | `int trap(int[])` matches; class wrapper required; CI pending |
+| 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Greedy | Easy | [LeetCode-121-BestTimeToBuyAndSellStock.java](./03-Arrays/LeetCode/Easy/LeetCode-121-BestTimeToBuyAndSellStock.java) | Not independently verified | PR #70: 5,000 brute-force single-transaction comparisons | `int maxProfit(int[])` matches; class wrapper required; CI pending |
+| 238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | Prefix / Suffix Products | Medium | [LeetCode-238-ProductOfArrayExceptSelf.java](./03-Arrays/LeetCode/Moderate/LeetCode-238-ProductOfArrayExceptSelf.java) | Not independently verified | PR #70: 5,000 BigInteger reference comparisons incl. zero cases | `int[] productExceptSelf(int[])` matches; checked multiplication enforces the int-result contract; class wrapper required; CI pending |
+| 974 | [Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/) | Prefix Sum / Hashing | Medium | [SubarraySumDivisibleByK.java](./03-Arrays/04-Subarrays-and-Prefix-Sum/SubarraySumDivisibleByK.java) | Not independently verified | PR #70: 5,009 brute-force comparisons and divisor-boundary cases | `int subarraysDivByK(int[], int)` matches; class wrapper required; CI pending |
+
 ## Repository reconciliation
 Existing topic folders and branches contain additional practice and solutions. Their existence does not automatically mean they have been audited, tested or linked here. Reconcile them incrementally and retain evidence.
 
@@ -127,6 +133,12 @@ These IDs and titles are provided as a starter practice list. The list is not a 
 | DP | 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | Medium |
 | DP | 300 | [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) | Medium |
 | DP | 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | Medium |
+
+| Container With Most Water (#11) | [LeetCode-11-ContainerWithMostWater.java](./03-Arrays/LeetCode/Moderate/LeetCode-11-ContainerWithMostWater.java) | `maxArea(int[])` now matches the judge return type; 5,000 brute-force checks; wrapper required |
+| Trapping Rain Water (#42) | [LeetCode-42-TrappingRainWater.java](./03-Arrays/LeetCode/Advanced/LeetCode-42-TrappingRainWater.java) | `trap(int[])` now matches the judge return type; 5,000 brute-force checks; wrapper required |
+| Best Time to Buy and Sell Stock (#121) | [LeetCode-121-BestTimeToBuyAndSellStock.java](./03-Arrays/LeetCode/Easy/LeetCode-121-BestTimeToBuyAndSellStock.java) | `maxProfit(int[])` now matches the judge return type; 5,000 brute-force checks; wrapper required |
+| Product of Array Except Self (#238) | [LeetCode-238-ProductOfArrayExceptSelf.java](./03-Arrays/LeetCode/Moderate/LeetCode-238-ProductOfArrayExceptSelf.java) | `int[] productExceptSelf(int[])` now matches; 5,000 BigInteger reference checks; wrapper required |
+| Subarray Sums Divisible by K (#974) | [SubarraySumDivisibleByK.java](./03-Arrays/04-Subarrays-and-Prefix-Sum/SubarraySumDivisibleByK.java) | `subarraysDivByK(int[], int)` added; 5,009 brute-force/boundary checks; wrapper required |
 
 ### Personal tracking template
 
@@ -176,7 +188,7 @@ The following topics have matching implementation files in this repository. Thes
 | Group Anagrams (#49) | [GroupAnagrams.java](./16-Heaps-and-Hashing/01-Hashing/GroupAnagrams.java) | `groupAnagrams` alias merged in PR #58; lowercase a-z contract |
 | Kth Largest (#215) | [KthLargestElement.java](./16-Heaps-and-Hashing/02-Heaps-and-Priority-Queues/KthLargestElement.java) | `findKthLargest` alias merged in PR #58; heap implementation |
 | Top K Frequent (#347) | [TopKFrequent.java](./16-Heaps-and-Hashing/02-Heaps-and-Priority-Queues/TopKFrequent.java) | `topKFrequent` alias merged in PR #58; tie contract documented |
-| Median of Two Sorted Arrays (#4) | [LeetCode-4-MedianOfTwoSortedArrays.java](./03-Arrays/LeetCode/Advanced/LeetCode-4-MedianOfTwoSortedArrays.java) | `findMedianSortedArrays` alias merged in PR #58; 100,021 reference checks |
+| Median of Two Sorted Arrays (#4) | [LeetCode-4-MedianOfTwoSortedArrays.java](./03-Arrays/LeetCode/Advanced/LeetCode-4-MedianOfTwoSortedArrays.java) | `findMedianSortedArrays` alias; driver now checks `n == 0 && m == 0` without sum overflow and validates sorted input; 100,021 reference checks |
 | Maximum Subarray (#53) | [LeetCode-53-MaximumSubarray.java](./03-Arrays/LeetCode/Moderate/LeetCode-53-MaximumSubarray.java) | `maxSubArray` int adapter merged in PR #58 |
 | Find Duplicate Number (#287) | [FindDuplicateNPlusOne.java](./03-Arrays/05-Hashing-and-Frequency/FindDuplicateNPlusOne.java) | `findDuplicate` method matches; 5,000 reference checks |
 | Assign Cookies (#455) | [AssignCookies.java](./18-Greedy/01-Greedy-Fundamentals/AssignCookies.java) | `findContentChildren` alias merged in PR #56 |

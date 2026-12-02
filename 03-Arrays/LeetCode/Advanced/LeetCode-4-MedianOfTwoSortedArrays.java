@@ -3,16 +3,16 @@
  * LeetCode: #4
  * Time: O(log(min(n, m))) | Auxiliary space: O(1)
  */
-
 import java.util.Scanner;
 
 class LeetCode4MedianOfTwoSortedArrays {
+    // Both input arrays must be sorted in non-decreasing order.
     public static double findMedian(int[] first, int[] second) {
         if (first == null || second == null) {
-            throw new IllegalArgumentException("Arrays must not be null");
+            throw new IllegalArgumentException("Arrays must not be null.");
         }
         if (first.length == 0 && second.length == 0) {
-            throw new IllegalArgumentException("At least one array must be non-empty");
+            throw new IllegalArgumentException("At least one array must be non-empty.");
         }
 
         // Binary search must be performed on the smaller array.
@@ -27,11 +27,9 @@ class LeetCode4MedianOfTwoSortedArrays {
         int right = n;
 
         while (left <= right) {
-            // Choose a partition position in the smaller array.
             int firstPartition = left + (right - left) / 2;
             int secondPartition = (int) ((totalLength + 1) / 2) - firstPartition;
 
-            // Values beside the partitions; sentinels handle empty partition sides.
             int firstLeft = firstPartition == 0
                     ? Integer.MIN_VALUE : first[firstPartition - 1];
             int firstRight = firstPartition == n
@@ -41,11 +39,6 @@ class LeetCode4MedianOfTwoSortedArrays {
             int secondRight = secondPartition == m
                     ? Integer.MAX_VALUE : second[secondPartition];
 
-            /*
-             * A valid partition has every left-side value <= every right-side value.
-             * The median is the largest left value for odd total length, or the
-             * average of the largest left and smallest right values for even length.
-             */
             if (firstLeft <= secondRight && secondLeft <= firstRight) {
                 if (totalLength % 2 == 1) {
                     return Math.max(firstLeft, secondLeft);
@@ -56,56 +49,68 @@ class LeetCode4MedianOfTwoSortedArrays {
                 return (middleLeft + middleRight) / 2.0;
             }
 
-            // Too many first-array values in the left partition; move it left.
             if (firstLeft > secondRight) {
                 right = firstPartition - 1;
             } else {
-                // The first partition is too small; move it right.
                 left = firstPartition + 1;
             }
         }
 
-        throw new IllegalArgumentException("Arrays must be sorted");
+        throw new IllegalArgumentException("Arrays must be sorted.");
     }
 
-    // LeetCode method name; findMedian remains available for the course example.
     public static double findMedianSortedArrays(int[] first, int[] second) {
         return findMedian(first, second);
     }
 
+    private static boolean isSorted(int[] values) {
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] < values[i - 1]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
         if (n < 0) {
-            System.out.println("Array size must be non-negative");
-            sc.close();
+            System.out.println("Array size must be non-negative.");
+            scanner.close();
             return;
         }
 
         int[] first = new int[n];
         for (int i = 0; i < n; i++) {
-            first[i] = sc.nextInt();
+            first[i] = scanner.nextInt();
         }
 
-        int m = sc.nextInt();
+        int m = scanner.nextInt();
         if (m < 0) {
-            System.out.println("Array size must be non-negative");
-            sc.close();
+            System.out.println("Array size must be non-negative.");
+            scanner.close();
             return;
         }
 
         int[] second = new int[m];
         for (int i = 0; i < m; i++) {
-            second[i] = sc.nextInt();
+            second[i] = scanner.nextInt();
         }
 
-        if (n + m == 0) {
-            System.out.println("Both arrays are empty");
-            sc.close();
+        if (n == 0 && m == 0) {
+            System.out.println("Both arrays are empty.");
+            scanner.close();
             return;
         }
 
-        System.out.println(findMedian(first, second));
-        sc.close();
+        if (!isSorted(first) || !isSorted(second)) {
+            System.out.println("Both arrays must be sorted in non-decreasing order.");
+            scanner.close();
+            return;
+        }
+
+        System.out.println(findMedianSortedArrays(first, second));
+        scanner.close();
     }
 }
