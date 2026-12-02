@@ -31,7 +31,12 @@ public class JumpGame {
         return true;
     }
 
-    // LeetCode method name; canReach remains the descriptive course method.\n    public static boolean canJump(int[] jumps) {\n        return canReach(jumps);\n    }\n\n    public static void main(String[] args) {
+    // LeetCode method name; canReach remains the descriptive course method.
+    public static boolean canJump(int[] jumps) {
+        return canReach(jumps);
+    }
+
+    public static void main(String[] args) {
         System.out.println(canReach(new int[]{2, 3, 1, 1, 4})); // true
         System.out.println(canReach(new int[]{3, 2, 1, 0, 4})); // false
     }
