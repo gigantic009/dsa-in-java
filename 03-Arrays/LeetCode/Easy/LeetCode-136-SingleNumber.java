@@ -1,10 +1,8 @@
 /*
- * Problem: Find the element that occurs once when every other element
- * occurs exactly twice, using XOR.
+ * Problem: Find the element that occurs once when every other element occurs exactly twice.
  * LeetCode: #136
  * Time: O(n) | Auxiliary space: O(1)
  */
-
 import java.util.Scanner;
 
 class LeetCode136SingleNumber {
@@ -21,18 +19,19 @@ class LeetCode136SingleNumber {
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
         if (n <= 0) {
             System.out.println("Array size must be positive.");
-            sc.close();
+            scanner.close();
             return;
         }
+
         int[] numbers = new int[n];
         for (int i = 0; i < n; i++) {
-            numbers[i] = sc.nextInt();
+            numbers[i] = scanner.nextInt();
         }
         System.out.println(singleNumber(numbers));
-        sc.close();
+        scanner.close();
     }
 }
