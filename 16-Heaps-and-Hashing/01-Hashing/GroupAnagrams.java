@@ -48,7 +48,12 @@ public class GroupAnagrams {
         return new ArrayList<>(groups.values());
     }
 
-    // LeetCode method name; group remains available for the course example.\n    public static List<List<String>> groupAnagrams(String[] words) {\n        return group(words);\n    }\n\n    public static void main(String[] args) {
+    // LeetCode method name; group remains available for the course example.
+    public static List<List<String>> groupAnagrams(String[] words) {
+        return group(words);
+    }
+
+    public static void main(String[] args) {
         String[] words = {"eat", "tea", "tan", "ate", "nat", "bat"};
         System.out.println(group(words));
     }
