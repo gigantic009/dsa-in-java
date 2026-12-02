@@ -1,10 +1,27 @@
 /*
  * Problem: Find the minimum and maximum values in an array in one traversal.
- * Time: O(n) | Auxiliary space: O(1)
+ * Time: O(n) | Auxiliary space: O(1), excluding the returned pair.
  */
 import java.util.Scanner;
 
 public class ArrayMinMax {
+
+    public static int[] findMinMax(int[] numbers) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException("Array must not be empty.");
+        }
+
+        int minimum = numbers[0];
+        int maximum = numbers[0];
+
+        for (int i = 1; i < numbers.length; i++) {
+            minimum = Math.min(minimum, numbers[i]);
+            maximum = Math.max(maximum, numbers[i]);
+        }
+
+        return new int[] {minimum, maximum};
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -24,18 +41,9 @@ public class ArrayMinMax {
             arr[i] = sc.nextInt();
         }
 
-        // Initialize both extrema from the first value instead of arbitrary sentinels.
-        int min = arr[0];
-        int max = arr[0];
-
-        // Each remaining value can update the minimum, maximum, both, or neither.
-        for (int i = 1; i < n; i++) {
-            min = Math.min(min, arr[i]);
-            max = Math.max(max, arr[i]);
-        }
-
-        System.out.println("Minimum: " + min);
-        System.out.println("Maximum: " + max);
+        int[] result = findMinMax(arr);
+        System.out.println("Minimum: " + result[0]);
+        System.out.println("Maximum: " + result[1]);
 
         sc.close();
     }
