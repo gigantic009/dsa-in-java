@@ -103,7 +103,7 @@ public class MedianOfTwoSortedArrays {
             sc.close();
             return;
         }
-        if (n + m == 0) {
+        if (n == 0 && m == 0) {
             System.out.println("Both arrays are empty");
             sc.close();
             return;
