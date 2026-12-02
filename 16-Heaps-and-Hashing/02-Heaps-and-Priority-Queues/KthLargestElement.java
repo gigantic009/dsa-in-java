@@ -32,7 +32,12 @@ public class KthLargestElement {
         return heap.peek();
     }
 
-    // LeetCode method name; find remains available for the course example.\n    public static int findKthLargest(int[] numbers, int k) {\n        return find(numbers, k);\n    }\n\n    public static void main(String[] args) {
+    // LeetCode method name; find remains available for the course example.
+    public static int findKthLargest(int[] numbers, int k) {
+        return find(numbers, k);
+    }
+
+    public static void main(String[] args) {
         int[] numbers = {3, 2, 1, 5, 6, 4};
         System.out.println(find(numbers, 2)); // 5
     }
