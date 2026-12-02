@@ -8,7 +8,7 @@
 public class BinarySearch {
     public static int search(int[] nums, int target) {
         if (nums == null) {
-            throw new IllegalArgumentException(\"Array must not be null.\");
+            throw new IllegalArgumentException("Array must not be null.");
         }
         int low = 0;                         // Left edge of the current search range.
         int high = nums.length - 1;           // Right edge of the current search range.
