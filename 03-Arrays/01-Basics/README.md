@@ -11,6 +11,10 @@
 - [Reverse an array in place](ReverseArray.java) — `reverse(int[])` mutates the supplied array and rejects null; empty arrays are allowed.
 - [Alternate non-negative and negative values](AlternatingPositiveNegative.java) — preserves order within each group, treats zero as non-negative, and places any extras at the end; O(n) time and O(n) extra space.
 - [Minimize the maximum height difference](MinimizeMaximumHeightDifference.java) — `minimizeDifference(int[], int)` validates non-negative heights and k, sorts a copy, and checks each split; O(n log n) time and O(n) extra space.
+- [Move negative values to the front](MoveNegativesToOneSide.java) — `moveNegatives(int[])` uses an in-place partition; it is not stable, and runs in O(n) time/O(1) extra space.
+- [Product except self](ProductOfArrayExceptSelf.java) — `productExceptSelf(int[])` uses prefix/suffix products, handles zero counts explicitly, and throws if a required result cannot fit in `long`; O(n) time/O(1) extra space excluding output. The canonical LeetCode #238 `int[]` solution is in the LeetCode folder.
+- [Three-way range partition](ThreeWayPartition.java) — `partition(int[], int, int)` places values below, within and above the inclusive range in O(n) time/O(1) extra space.
+- [Union and intersection of sorted arrays](UnionIntersectionSortedArrays.java) — `unionAndIntersection(int[], int[])` returns unique sorted results and rejects null or unsorted inputs; O(n + m) time.
 
 ## Question checklist (Easy → Medium)
 > These are the planned practice questions for this subtopic. A question is marked implemented only when its standalone Java file is committed here.
@@ -29,16 +33,19 @@
 - [ ] Right rotate an array by one position
 - [ ] Left rotate an array by k positions
 - [ ] Move all zeroes to the end (preserve order)
+- [x] Move negative values to one side — `MoveNegativesToOneSide.java`
 - [ ] Remove duplicates from a sorted array (in-place)
 
 ### Medium
 - [ ] Merge two sorted arrays
-- [ ] Union of two sorted arrays
-- [ ] Intersection of two arrays
+- [x] Union of two sorted arrays — `UnionIntersectionSortedArrays.java`
+- [x] Intersection of two sorted arrays — `UnionIntersectionSortedArrays.java`
 - [x] Rearrange non-negative and negative array elements alternately — `AlternatingPositiveNegative.java` (zero is non-negative)
 - [ ] Leaders in an array
 - [x] Minimize the maximum height difference — `MinimizeMaximumHeightDifference.java`
 - [ ] Equilibrium index / pivot index
+- [x] Product of array except self — `ProductOfArrayExceptSelf.java`
+- [x] Three-way partition around an inclusive range — `ThreeWayPartition.java`
 
 ## Combinations of r elements
 
