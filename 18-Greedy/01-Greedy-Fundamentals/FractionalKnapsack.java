@@ -56,11 +56,11 @@ public class FractionalKnapsack {
             if (amount == item.weight) {
                 // Preserve the exact stored value for a whole item.
                 addedValue = item.value;
-            } else if (fraction > 0) {
-                // A representable fraction cannot make the contribution exceed item.value.
+            } else if (fraction >= Double.MIN_NORMAL) {
+                // A normal fraction is safe to scale by the item's value.
                 addedValue = fraction * item.value;
             } else {
-                // Fall back when amount / weight underflows to zero.
+                // Zero or subnormal fractions lose too much relative precision.
                 addedValue = amount * ratio;
             }
 
