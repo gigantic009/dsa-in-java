@@ -35,6 +35,11 @@ public class TwoSum {
         return new int[] {-1, -1};
     }
 
+    // LeetCode method name; find remains available for the course example.
+    public static int[] twoSum(int[] numbers, int target) {
+        return find(numbers, target);
+    }
+
     public static void main(String[] args) {
         int[] numbers = {2, 7, 11, 15};
         int[] result = find(numbers, 9);

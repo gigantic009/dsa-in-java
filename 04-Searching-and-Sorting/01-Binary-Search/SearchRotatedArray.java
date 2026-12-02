@@ -8,7 +8,7 @@
  * Time: O(log n), Space: O(1).
  */
 public class SearchRotatedArray {
-    static int search(int[] nums, int target) {
+    public static int search(int[] nums, int target) {
         if (nums == null) {
             throw new IllegalArgumentException("Array must not be null");
         }

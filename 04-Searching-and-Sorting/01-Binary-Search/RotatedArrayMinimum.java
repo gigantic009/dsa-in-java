@@ -6,7 +6,7 @@
 // LeetCode 153: Find the minimum in a rotated sorted array.
 // Time: O(log n), Space: O(1).
 public class RotatedArrayMinimum {
-    static int findMin(int[] nums) {
+    public static int findMin(int[] nums) {
         if (nums == null || nums.length == 0) {
             throw new IllegalArgumentException("Array must be nonempty");
         }

@@ -6,7 +6,10 @@
 /** Binary Search (LeetCode 704): find a target in a sorted array.
  * Time: O(log n), Space: O(1). */
 public class BinarySearch {
-    static int search(int[] nums, int target) {
+    public static int search(int[] nums, int target) {
+        if (nums == null) {
+            throw new IllegalArgumentException(\"Array must not be null.\");
+        }
         int low = 0;                         // Left edge of the current search range.
         int high = nums.length - 1;           // Right edge of the current search range.
 
