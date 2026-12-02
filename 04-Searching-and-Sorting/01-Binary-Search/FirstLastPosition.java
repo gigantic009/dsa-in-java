@@ -16,8 +16,11 @@ public class FirstLastPosition {
             int mid = low + (high - low) / 2;
             if (nums[mid] == target) {
                 answer = mid;                // Record this match.
-                if (first) high = mid - 1;   // Search earlier indices for first match.
-                else low = mid + 1;           // Search later indices for last match.
+                if (first) {
+                    high = mid - 1;            // Search earlier indices for first match.
+                } else {
+                    low = mid + 1;             // Search later indices for last match.
+                }
             } else if (nums[mid] < target) {
                 low = mid + 1;                // Target must be to the right.
             } else {
@@ -27,7 +30,10 @@ public class FirstLastPosition {
         return answer;
     }
 
-    static int[] searchRange(int[] nums, int target) {
+    public static int[] searchRange(int[] nums, int target) {
+        if (nums == null) {
+            throw new IllegalArgumentException("Array must not be null.");
+        }
         return new int[]{boundary(nums, target, true), boundary(nums, target, false)};
     }
 
