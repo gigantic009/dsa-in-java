@@ -16,12 +16,12 @@ public class AlternatingPositiveNegative {
         }
 
         // Separate values so alternating placement does not lose either group.
-        List<Integer> positiveNumbers = new ArrayList<>();
+        List<Integer> nonNegativeNumbers = new ArrayList<>();
         List<Integer> negativeNumbers = new ArrayList<>();
         // Zero is treated as non-negative in this implementation.
         for (int number : numbers) {
             if (number >= 0) {
-                positiveNumbers.add(number);
+                nonNegativeNumbers.add(number);
             } else {
                 negativeNumbers.add(number);
             }
@@ -29,22 +29,22 @@ public class AlternatingPositiveNegative {
 
         // Read each separated list with its own pointer and write into the original array.
         int index = 0;
-        int positiveIndex = 0;
+        int nonNegativeIndex = 0;
         int negativeIndex = 0;
         // Place non-negative then negative values while both groups have values.
-        while (positiveIndex < positiveNumbers.size()
+        while (nonNegativeIndex < nonNegativeNumbers.size()
                 && negativeIndex < negativeNumbers.size()) {
-            numbers[index] = positiveNumbers.get(positiveIndex);
-            positiveIndex++;
+            numbers[index] = nonNegativeNumbers.get(nonNegativeIndex);
+            nonNegativeIndex++;
             index++;
             numbers[index] = negativeNumbers.get(negativeIndex);
             negativeIndex++;
             index++;
         }
         // If one group is larger, its remaining values are placed at the end.
-        while (positiveIndex < positiveNumbers.size()) {
-            numbers[index] = positiveNumbers.get(positiveIndex);
-            positiveIndex++;
+        while (nonNegativeIndex < nonNegativeNumbers.size()) {
+            numbers[index] = nonNegativeNumbers.get(nonNegativeIndex);
+            nonNegativeIndex++;
             index++;
         }
         while (negativeIndex < negativeNumbers.size()) {

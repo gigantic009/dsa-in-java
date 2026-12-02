@@ -8,6 +8,21 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class CyclicallyRotateArrayByOne {
+    public static void rotateRightByOne(int[] numbers) {
+        if (numbers == null) {
+            throw new IllegalArgumentException("Array must not be null.");
+        }
+        if (numbers.length < 2) {
+            return;
+        }
+
+        int lastElement = numbers[numbers.length - 1];
+        for (int i = numbers.length - 1; i > 0; i--) {
+            numbers[i] = numbers[i - 1];
+        }
+        numbers[0] = lastElement;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
@@ -23,19 +38,7 @@ public class CyclicallyRotateArrayByOne {
             numbers[i] = sc.nextInt();
         }
 
-        // Rotation has no effect when there are fewer than two elements.
-        if (n > 1) {
-            // Save the last value because the right shift will overwrite its position.
-            int lastElement = numbers[n - 1];
-
-            // Shift from right to left so each source value is still available.
-            for (int i = n - 1; i > 0; i--) {
-                numbers[i] = numbers[i - 1];
-            }
-
-            // Wrap the saved last value around to the first position.
-            numbers[0] = lastElement;
-        }
+        rotateRightByOne(numbers);
 
         System.out.println(Arrays.toString(numbers));
         sc.close();
