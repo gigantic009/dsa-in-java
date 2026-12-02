@@ -19,23 +19,34 @@ public class IterativeTraversals {
         int value;
         Node left;
         Node right;
-        Node(int value) { this.value = value; }
+
+        Node(int value) {
+            this.value = value;
+        }
     }
 
     public static List<Integer> preorder(Node root) {
         List<Integer> result = new ArrayList<>();
-        if (root == null) return result;
+        if (root == null) {
+            return result;
+        }
 
         Deque<Node> stack = new ArrayDeque<>();
         stack.push(root);
+
         while (!stack.isEmpty()) {
             Node node = stack.pop();
             result.add(node.value);
 
             // Push right first so left is processed first.
-            if (node.right != null) stack.push(node.right);
-            if (node.left != null) stack.push(node.left);
+            if (node.right != null) {
+                stack.push(node.right);
+            }
+            if (node.left != null) {
+                stack.push(node.left);
+            }
         }
+
         return result;
     }
 
@@ -54,12 +65,15 @@ public class IterativeTraversals {
             result.add(current.value);
             current = current.right;
         }
+
         return result;
     }
 
     public static List<Integer> postorder(Node root) {
         List<Integer> result = new ArrayList<>();
-        if (root == null) return result;
+        if (root == null) {
+            return result;
+        }
 
         Deque<Node> first = new ArrayDeque<>();
         Deque<Node> second = new ArrayDeque<>();
@@ -69,11 +83,19 @@ public class IterativeTraversals {
         while (!first.isEmpty()) {
             Node node = first.pop();
             second.push(node);
-            if (node.left != null) first.push(node.left);
-            if (node.right != null) first.push(node.right);
+
+            if (node.left != null) {
+                first.push(node.left);
+            }
+            if (node.right != null) {
+                first.push(node.right);
+            }
         }
 
-        while (!second.isEmpty()) result.add(second.pop().value);
+        while (!second.isEmpty()) {
+            result.add(second.pop().value);
+        }
+
         return result;
     }
 
