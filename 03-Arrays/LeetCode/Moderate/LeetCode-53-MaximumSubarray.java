@@ -9,7 +9,7 @@ import java.util.Scanner;
 class LeetCode53MaximumSubarray {
     public static long maxSubarraySum(int[] numbers) {
         if (numbers == null || numbers.length == 0) {
-            throw new IllegalArgumentException(\"Array must contain at least one element.\");
+            throw new IllegalArgumentException("Array must contain at least one element.");
         }
         // Start with the first element so all-negative arrays work correctly.
         long currentSum = numbers[0];
