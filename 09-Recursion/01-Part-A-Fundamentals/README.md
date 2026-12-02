@@ -39,6 +39,6 @@ Each call keeps its local state until its child returns. Calls unwind in reverse
 - Recursive string reverse: O(n²) time and O(n) stack in the current substring/concatenation implementation; repeated string copies also allocate O(n²) total characters.
 - Recursive palindrome and sorted-array check: O(n) time and O(n) stack
 - Recursive binary search: O(log n) time and stack
-- Fast power: O(log n) calls/stack
+- Fast power: O(log n) calls and O(log n) stack; `Math.multiplyExact` throws when the exact result does not fit in `long`.
 
-Test empty, singleton, boundaries, typical inputs, and invalid input.
+Recursive sum and factorial use O(n) stack; large n can exhaust the stack even when the mathematical result fits in `long`. Test empty, singleton, boundaries, typical inputs, and invalid input.
