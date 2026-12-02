@@ -22,7 +22,7 @@ Company interview associations are intentionally omitted from this collection un
 | #15 | 3Sum | [LeetCode-15-ThreeSum.java](Moderate/LeetCode-15-ThreeSum.java) |
 | #31 | Next Permutation | [LeetCode-31-NextPermutation.java](Moderate/LeetCode-31-NextPermutation.java) |
 | #33 | Search in Rotated Sorted Array | [LeetCode-33-SearchInRotatedSortedArray.java](Moderate/LeetCode-33-SearchInRotatedSortedArray.java) |
-| #45 | `int jump(int[] nums)` | `int jump(int[] jumps)`; same method name, parameter type and result type; place it in a `Solution` class |
+| #45 | Jump Game II | [LeetCode-45-JumpGameII.java](Moderate/LeetCode-45-JumpGameII.java) |
 | #53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | [LeetCode-53-MaximumSubarray.java](Moderate/LeetCode-53-MaximumSubarray.java) |
 | #56 | Merge Intervals | [LeetCode-56-MergeIntervals.java](Moderate/LeetCode-56-MergeIntervals.java) |
 | #75 | Sort Colors | [LeetCode-75-SortColors.java](Moderate/LeetCode-75-SortColors.java) |
@@ -55,7 +55,7 @@ The files above are standalone learning demonstrations. The table below records 
 | #31 | `void nextPermutation(int[] nums)` | Console-only; no reusable method |
 | #33 | `int search(int[] nums, int target)` | Console-only; no reusable method |
 | #42 | `int trap(int[] height)` | `long trap(int[] heights)`; the widened return type must be adapted |
-| #45 | `int jump(int[] nums)` | Console-only; no reusable method |
+| #45 | `int jump(int[] nums)` | `int jump(int[] jumps)`; same method name, parameter type and result type; place it in a `Solution` class |
 | #53 | `int maxSubArray(int[] nums)` | `long maxSubarraySum(int[] numbers)`; rename and adapt the widened return type |
 | #56 | `int[][] merge(int[][] intervals)` | Console-only; no reusable method |
 | #75 | `void sortColors(int[] nums)` | Console-only; no reusable method |
