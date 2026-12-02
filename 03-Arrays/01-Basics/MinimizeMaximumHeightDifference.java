@@ -88,6 +88,11 @@ public class MinimizeMaximumHeightDifference {
             sc.close();
             return;
         }
+        if (k < 0) {
+            System.out.println("k must be non-negative.");
+            sc.close();
+            return;
+        }
 
         int[] heights = new int[n];
         System.out.println("Enter " + n + " non-negative heights:");
