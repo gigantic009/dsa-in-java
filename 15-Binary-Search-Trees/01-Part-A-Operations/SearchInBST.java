@@ -48,4 +48,8 @@ public class SearchInBST {
         System.out.println(search(root, 6));  // true
         System.out.println(search(root, 12)); // false
     }
+    public static Node searchBST(Node root, int key) {
+        return searchNode(root, key);
+    }
+
 }

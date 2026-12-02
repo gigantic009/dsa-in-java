@@ -37,4 +37,8 @@ public class LowestCommonAncestor {
         // Otherwise, propagate whichever side found a target.
         return leftResult != null ? leftResult : rightResult;
     }
+    public static Node lowestCommonAncestor(Node root, Node first, Node second) {
+        return lca(root, first, second);
+    }
+
 }
