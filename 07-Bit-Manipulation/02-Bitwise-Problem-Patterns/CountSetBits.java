@@ -19,6 +19,11 @@ public class CountSetBits {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter an integer: ");
+        if (!sc.hasNextInt()) {
+            System.out.println("Input must be an integer.");
+            sc.close();
+            return;
+        }
         int number = sc.nextInt();
 
         System.out.println("Number of set bits: " + count(number));
