@@ -89,9 +89,13 @@ public class UnionIntersectionSortedArrays {
             second[i] = sc.nextInt();
         }
 
-        Result result = unionAndIntersection(first, second);
-        System.out.println("Union: " + result.union);
-        System.out.println("Intersection: " + result.intersection);
+        try {
+            Result result = unionAndIntersection(first, second);
+            System.out.println("Union: " + result.union);
+            System.out.println("Intersection: " + result.intersection);
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+        }
         sc.close();
     }
 }
