@@ -55,7 +55,7 @@ The files above are standalone learning demonstrations. The table below records 
 | #31 | `void nextPermutation(int[] nums)` | Console-only; no reusable method |
 | #33 | `int search(int[] nums, int target)` | Console-only; no reusable method |
 | #42 | `int trap(int[] height)` | `long trap(int[] heights)`; the widened return type must be adapted |
-| #45 | `int jump(int[] nums)` | Console-only; no reusable method |
+| #45 | `int jump(int[] nums)` | `int jump(int[] jumps)`; same method name, parameter type and result type; place it in a `Solution` class |
 | #53 | `int maxSubArray(int[] nums)` | `long maxSubarraySum(int[] numbers)`; rename and adapt the widened return type |
 | #56 | `int[][] merge(int[][] intervals)` | Console-only; no reusable method |
 | #75 | `void sortColors(int[] nums)` | Console-only; no reusable method |
