@@ -10,8 +10,14 @@ public class FractionalKnapsack {
         Item(double value, double weight) {
             if (!Double.isFinite(value) || !Double.isFinite(weight)
                     || value < 0 || weight <= 0) {
-                throw new IllegalArgumentException("Item values must be finite; weight must be positive.");
+                throw new IllegalArgumentException(
+                        "Item values must be finite; weight must be positive.");
             }
+            if (!Double.isFinite(value / weight)) {
+                throw new IllegalArgumentException(
+                        "Value-to-weight ratio must be finite.");
+            }
+
             this.value = value;
             this.weight = weight;
         }
@@ -20,7 +26,8 @@ public class FractionalKnapsack {
     // Time: O(n log n); auxiliary space: O(n) for the sorted copy.
     public static double maxValue(Item[] items, double capacity) {
         if (items == null || !Double.isFinite(capacity) || capacity < 0) {
-            throw new IllegalArgumentException("Capacity must be finite and nonnegative; items must not be null.");
+            throw new IllegalArgumentException(
+                    "Capacity must be finite and nonnegative; items must not be null.");
         }
 
         Item[] copy = items.clone();
@@ -41,7 +48,14 @@ public class FractionalKnapsack {
             }
 
             double amount = Math.min(capacity, item.weight);
-            total += amount * item.value / item.weight;
+            double fraction = amount / item.weight;
+            double addedValue = fraction * item.value;
+
+            if (!Double.isFinite(total + addedValue)) {
+                throw new ArithmeticException("Total value exceeds the double range.");
+            }
+
+            total += addedValue;
             capacity -= amount;
         }
 
