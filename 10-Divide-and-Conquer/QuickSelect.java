@@ -1,13 +1,12 @@
 // Quickselect finds the kth largest element without fully sorting.
-// Time Complexity: Average O(n), worst O(n^2), depending on pivot choices.
-// Space Complexity: O(1) extra space because the selection loop is iterative.
+// Average Time: O(n) | Worst-case Time: O(n^2) | Auxiliary Space: O(1).
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class QuickSelect {
     public static int kthLargest(int[] nums, int k) {
         if (nums == null || nums.length == 0 || k < 1 || k > nums.length) {
-            throw new IllegalArgumentException("Invalid array or k");
+            throw new IllegalArgumentException("Invalid array or k.");
         }
 
         // Convert kth-largest into its corresponding ascending-array index.
@@ -48,7 +47,7 @@ public class QuickSelect {
             }
         }
 
-        throw new IllegalStateException("Target index was not found");
+        throw new IllegalStateException("Target index was not found.");
     }
 
     private static void swap(int[] nums, int first, int second) {
@@ -61,8 +60,13 @@ public class QuickSelect {
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Enter array size: ");
-        int n = scanner.nextInt();
+        if (!scanner.hasNextInt()) {
+            System.out.println("Array size must be an integer.");
+            scanner.close();
+            return;
+        }
 
+        int n = scanner.nextInt();
         if (n <= 0) {
             System.out.println("Array size must be positive.");
             scanner.close();
@@ -71,13 +75,24 @@ public class QuickSelect {
 
         int[] nums = new int[n];
         System.out.println("Enter array elements:");
+
         for (int i = 0; i < n; i++) {
+            if (!scanner.hasNextInt()) {
+                System.out.println("Every array element must be an integer.");
+                scanner.close();
+                return;
+            }
             nums[i] = scanner.nextInt();
         }
 
         System.out.print("Enter k (1 = largest): ");
-        int k = scanner.nextInt();
+        if (!scanner.hasNextInt()) {
+            System.out.println("k must be an integer.");
+            scanner.close();
+            return;
+        }
 
+        int k = scanner.nextInt();
         if (k < 1 || k > n) {
             System.out.println("k must be between 1 and array size.");
         } else {
