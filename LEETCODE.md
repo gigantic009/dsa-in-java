@@ -53,6 +53,7 @@ The following mappings were checked against official problem pages and the repos
 | 1 | Two Sum | Hashing | Easy | [TwoSum.java](./16-Heaps-and-Hashing/01-Hashing/TwoSum.java) | Not independently verified | PR #26 overflow/boundary/null edge batch | Alias `twoSum` added in PR #58; class wrapper required |
 | 217 | Contains Duplicate | Hashing | Easy | [ContainsDuplicate.java](./16-Heaps-and-Hashing/01-Hashing/ContainsDuplicate.java) | Not independently verified | PR #26 duplicate/null/boundary edge batch | Existing method matches; class wrapper required |
 | 704 | Binary Search | Searching | Easy | [BinarySearch.java](./04-Searching-and-Sorting/01-Binary-Search/BinarySearch.java) | Not independently verified | Null/empty contract reviewed; dedicated randomized test pending | Public `search`; class wrapper required |
+| 34 | Find First and Last Position of Element in Sorted Array | Searching | Medium | [FirstLastPosition.java](./04-Searching-and-Sorting/01-Binary-Search/FirstLastPosition.java) | Not independently verified | 5,000 randomized sorted-array comparisons against a linear reference (source-equivalent) | Public `searchRange`; class wrapper required |
 | 33 | Search in Rotated Sorted Array | Searching | Medium | [SearchRotatedArray.java](./04-Searching-and-Sorting/01-Binary-Search/SearchRotatedArray.java) | Not independently verified | 3,000 randomized logic-reference cases (source-equivalent) | Public `search`; class wrapper required |
 | 153 | Find Minimum in Rotated Sorted Array | Searching | Medium | [RotatedArrayMinimum.java](./04-Searching-and-Sorting/01-Binary-Search/RotatedArrayMinimum.java) | Not independently verified | 3,000 randomized logic-reference cases (source-equivalent) | Public `findMin`; class wrapper required |
 | 53 | Maximum Subarray | Arrays | Medium | [LeetCode-53-MaximumSubarray.java](./03-Arrays/LeetCode/Moderate/LeetCode-53-MaximumSubarray.java) | Not independently verified | Randomized Kadane logic-mirror batch; exact-source property tests pending | Added `maxSubArray(int[])`; long helper retained; class wrapper required |
@@ -142,9 +143,9 @@ The following topics have matching implementation files in this repository. Thes
 |---|---|---|
 | Two Sum (#1) | [TwoSum.java](./16-Heaps-and-Hashing/01-Hashing/TwoSum.java) | Path located; correctness/judge verification pending |
 | Contains Duplicate (#217) | [ContainsDuplicate.java](./03-Arrays/05-Hashing-and-Frequency/ContainsDuplicate.java) | Path located; verification pending |
-| Binary Search (#704) | [BinarySearch.java](./04-Searching-and-Sorting/01-Binary-Search/BinarySearch.java) | Path located; verification pending |
+| Binary Search (#704) | [BinarySearch.java](./04-Searching-and-Sorting/01-Binary-Search/BinarySearch.java) | Public `search`; null guard; dedicated randomized test pending |
 | Search Insert Position (#35) | [SearchInsertPosition.java](./04-Searching-and-Sorting/01-Binary-Search/SearchInsertPosition.java) | Path located; verification pending |
-| First/Last Position (#34) | [FirstLastPosition.java](./04-Searching-and-Sorting/01-Binary-Search/FirstLastPosition.java) | Path located; verification pending |
+| First/Last Position (#34) | [FirstLastPosition.java](./04-Searching-and-Sorting/01-Binary-Search/FirstLastPosition.java) | Public `searchRange`; randomized reference test recorded in PR #61 |
 | Search Rotated Array (#33) | [SearchRotatedArray.java](./04-Searching-and-Sorting/01-Binary-Search/SearchRotatedArray.java) | Path located; verification pending |
 | Find Minimum Rotated (#153) | [RotatedArrayMinimum.java](./04-Searching-and-Sorting/01-Binary-Search/RotatedArrayMinimum.java) | Path located; verification pending |
 | Merge Sorted Array (#88) | [MergeSortedArrays.java](./04-Searching-and-Sorting/02-Sorting/MergeSortedArrays.java) | Path located; verification pending |
