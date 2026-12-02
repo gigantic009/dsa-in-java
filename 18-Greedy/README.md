@@ -77,3 +77,17 @@ Here d is the number of denominations and c is the number of coins returned. The
 ## Checkpoint
 
 For each implemented algorithm, state the greedy choice, its proof or limitation, its input contract, and its time/space complexity.
+
+
+## Verified LeetCode mappings
+
+Problem IDs, titles and difficulty labels were checked against the official problem pages on 2026-12-02.
+
+| Problem | Difficulty | Repository method | Judge method |
+|---|---|---|---|
+| [#455 Assign Cookies](https://leetcode.com/problems/assign-cookies/) | Easy | `AssignCookies.findContentChildren(g, s)` | `findContentChildren(int[] g, int[] s)` |
+| [#55 Jump Game](https://leetcode.com/problems/jump-game/) | Medium | `JumpGame.canJump(nums)` | `canJump(int[] nums)` |
+| [#860 Lemonade Change](https://leetcode.com/problems/lemonade-change/) | Easy | `LemonadeChange.lemonadeChange(bills)` | `lemonadeChange(int[] bills)` |
+| [#56 Merge Intervals](https://leetcode.com/problems/merge-intervals/) | Medium | `MergeIntervals.merge(intervals)` | `merge(int[][] intervals)` |
+
+The algorithm method names and parameter/return types now match these judge methods. The examples still use named classes and static methods; a submission needs the platform's `Solution` wrapper. The other Greedy examples (Activity Selection, Fractional Knapsack and Minimum Coins) are not LeetCode mappings in this module.
