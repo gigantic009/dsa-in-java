@@ -40,6 +40,19 @@
 - [x] Minimize the maximum height difference — `MinimizeMaximumHeightDifference.java`
 - [ ] Equilibrium index / pivot index
 
+## Combinations of r elements
+
+For [1, 2, 3, 4] and r = 2, choose indices in increasing order:
+
+1. Choose 1, then 2, 3 or 4.
+2. Choose 2, then 3 or 4.
+3. Choose 3, then 4.
+
+The output is 1 2, 1 3, 1 4, 2 3, 2 4, 3 4. Advancing the next start index prevents reusing an element and avoids permutation duplicates. When r = 0, there is one empty combination (printed as a blank line). If equal values occur at different indices, two different index combinations may print the same values; this example treats positions as distinct.
+
+- **Time:** O(1 + C(n,r) × r), including the base case when r = 0.
+- **Working space:** O(r + 1) for the current combination and recursion depth, excluding console output.
+
 ## Sources and company tags
 - Problem descriptions and constraints should be linked to their original sources when each solution file is added.
 - Company tags are added only when supported by credible interview reports or company-tagged problem databases; otherwise marked **Not verified**.
