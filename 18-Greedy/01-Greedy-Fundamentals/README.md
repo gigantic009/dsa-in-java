@@ -22,7 +22,7 @@ An exchange argument often works like this:
 
 The implementation accepts start == end and treats touching endpoints as compatible. It sorts copied pairs, so the caller's arrays are unchanged.
 
-Time O(n log n); extra space O(n). The implementation requires finite values, positive weights and a finite value/weight ratio. It computes the fraction before multiplying to avoid an intermediate product overflow, and throws if the accumulated result exceeds the double range.
+Time O(n log n); extra space O(n).
 
 ## Fractional Knapsack
 
@@ -32,7 +32,7 @@ Time O(n log n); extra space O(n). The implementation requires finite values, po
 
 **Proof idea:** if a solution takes weight from a lower-ratio item while a higher-ratio item is available, exchanging equal weight for the higher-ratio item cannot decrease total value. Repeat until the highest ratios are used first.
 
-This proof requires divisible items and positive weights. It does not apply to 0/1 knapsack. The implementation copies the item array, rejects invalid/non-finite ratios, and detects a total that exceeds the double range.
+This proof requires divisible items and positive weights. It does not apply to 0/1 knapsack. The implementation copies the item array and requires finite values, positive weights and a positive ratio representable as a finite double. It computes amount × (value/weight), avoiding underflow in amount/weight; ratios that overflow or underflow to zero are rejected, and a total outside the double range throws.
 
 Time O(n log n); extra space O(n).
 
