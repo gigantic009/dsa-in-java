@@ -40,7 +40,12 @@ public class AssignCookies {
         return child;
     }
 
-    // LeetCode method name; count remains available for the course example.\n    public static int findContentChildren(int[] greed, int[] cookies) {\n        return count(greed, cookies);\n    }\n\n    public static void main(String[] args) {
+    // LeetCode method name; count remains available for the course example.
+    public static int findContentChildren(int[] greed, int[] cookies) {
+        return count(greed, cookies);
+    }
+
+    public static void main(String[] args) {
         System.out.println(count(new int[]{1, 2, 3}, new int[]{1, 1})); // 1
     }
 }
