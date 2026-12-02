@@ -2,6 +2,11 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Generates one include/exclude choice for every input position.
+ * Equal values at different positions can produce identical value lists.
+ * Time/output space: O(n * 2^n); recursive stack and working path: O(n).
+ */
 public class SubsetGeneration {
     public static List<List<Integer>> generate(int[] nums) {
         if (nums == null) {
