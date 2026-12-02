@@ -15,7 +15,7 @@ This index is a curated practice roadmap, not a claim that every listed problem 
 - **Understood:** studied a solution, not yet reproduced.
 - **Reproduced:** solved independently and tested.
 - **Mastered:** re-solved later and explained/solved a variation.
-- **Repo verified:** solution file audited and test evidence recorded.
+- **Mapping verified:** official ID/title/difficulty and a repository source path were checked; this is not a claim of full correctness.\n- **Signature aligned:** the method name, parameter types and return type match the judge API after any documented adapter; a `Solution` wrapper may still be required.\n- **Repo verified:** solution file audited and representative correctness/edge-case test evidence recorded.
 
 ## Starter practice ladder (curated by topic)
 
@@ -44,9 +44,34 @@ This index is a curated practice roadmap, not a claim that every listed problem 
 
 ## Verified solution ledger
 
+The following mappings were checked against official problem pages and the repository source paths on 2026-12-02. “Mapping verified” is deliberately separate from “Repo verified”: several source files still need dedicated tests or a judge adapter. Company attribution is left unverified unless independently substantiated.
+
 | Platform ID | Exact title | Topic | Difficulty | Repository path | Company attribution | Test evidence | Status |
 |---|---|---|---|---|---|---|---|
-| Pending verification | — | — | — | — | Not verified | — | — |
+| 1 | Two Sum | Hashing | Easy | [TwoSum.java](./16-Heaps-and-Hashing/01-Hashing/TwoSum.java) | Not independently verified | PR #26 overflow/boundary/null edge batch | Alias `twoSum` added in PR #58; class wrapper required |
+| 217 | Contains Duplicate | Hashing | Easy | [ContainsDuplicate.java](./16-Heaps-and-Hashing/01-Hashing/ContainsDuplicate.java) | Not independently verified | PR #26 duplicate/null/boundary edge batch | Existing method matches; class wrapper required |
+| 704 | Binary Search | Searching | Easy | [BinarySearch.java](./04-Searching-and-Sorting/01-Binary-Search/BinarySearch.java) | Not independently verified | Null/empty contract reviewed; dedicated randomized test pending | Public `search`; class wrapper required |
+| 33 | Search in Rotated Sorted Array | Searching | Medium | [SearchRotatedArray.java](./04-Searching-and-Sorting/01-Binary-Search/SearchRotatedArray.java) | Not independently verified | 3,000 randomized logic-reference cases (source-equivalent) | Public `search`; class wrapper required |
+| 153 | Find Minimum in Rotated Sorted Array | Searching | Medium | [RotatedArrayMinimum.java](./04-Searching-and-Sorting/01-Binary-Search/RotatedArrayMinimum.java) | Not independently verified | 3,000 randomized logic-reference cases (source-equivalent) | Public `findMin`; class wrapper required |
+| 53 | Maximum Subarray | Arrays | Medium | [LeetCode-53-MaximumSubarray.java](./03-Arrays/LeetCode/Moderate/LeetCode-53-MaximumSubarray.java) | Not independently verified | Randomized Kadane logic-mirror batch; exact-source property tests pending | Added `maxSubArray(int[])`; long helper retained; class wrapper required |
+| 4 | Median of Two Sorted Arrays | Arrays | Hard | [LeetCode-4-MedianOfTwoSortedArrays.java](./03-Arrays/LeetCode/Advanced/LeetCode-4-MedianOfTwoSortedArrays.java) | Not independently verified | 100,021 exact-source comparisons in PR #33 | Added `findMedianSortedArrays`; class wrapper required |
+| 287 | Find the Duplicate Number | Arrays / Hashing | Medium | [FindDuplicateNPlusOne.java](./03-Arrays/05-Hashing-and-Frequency/FindDuplicateNPlusOne.java) | Not independently verified | 5,000 randomized/reference cases in PR #27 (source-equivalent) | `findDuplicate` matches; class wrapper required |
+| 49 | Group Anagrams | Hashing | Medium | [GroupAnagrams.java](./16-Heaps-and-Hashing/01-Hashing/GroupAnagrams.java) | Not independently verified | Signature/character-domain review; dedicated randomized test pending | Added `groupAnagrams`; lowercase a-z contract matches problem |
+| 215 | Kth Largest Element in an Array | Heap | Medium | [KthLargestElement.java](./16-Heaps-and-Hashing/02-Heaps-and-Priority-Queues/KthLargestElement.java) | Not independently verified | Signature/heap complexity reviewed; dedicated randomized test pending | Added `findKthLargest`; class wrapper required |
+| 347 | Top K Frequent Elements | Heap | Medium | [TopKFrequent.java](./16-Heaps-and-Hashing/02-Heaps-and-Priority-Queues/TopKFrequent.java) | Not independently verified | Top-K unique-answer/tie contract reviewed; dedicated randomized test pending | Added `topKFrequent`; class wrapper required |
+| 94 | Binary Tree Inorder Traversal | Binary Trees | Easy | [InorderTraversal.java](./14-Binary-Trees/02-Part-2-Traversals/InorderTraversal.java) | Not independently verified | Iterative traversal class compared with recursive references in PR #54; this separate source pending | Mapping verified; judge wrapper needed |
+| 102 | Binary Tree Level Order Traversal | Binary Trees | Medium | [LevelOrderTraversal.java](./14-Binary-Trees/02-Part-2-Traversals/LevelOrderTraversal.java) | Not independently verified | Source reviewed; dedicated test pending | Mapping verified; judge wrapper needed |
+| 226 | Invert Binary Tree | Binary Trees | Easy | [InvertBinaryTree.java](./14-Binary-Trees/03-Part-3-Advanced-Problems/InvertBinaryTree.java) | Not independently verified | Source reviewed; dedicated test pending | Mapping verified; judge wrapper needed |
+| 236 | Lowest Common Ancestor of a Binary Tree | Binary Trees | Medium | [LowestCommonAncestor.java](./14-Binary-Trees/03-Part-3-Advanced-Problems/LowestCommonAncestor.java) | Not independently verified | Source reviewed; dedicated test pending | Mapping verified; assumes both targets exist |
+| 112 | Path Sum | Binary Trees | Easy | [PathSum.java](./14-Binary-Trees/03-Part-3-Advanced-Problems/PathSum.java) | Not independently verified | Overflow hardening in PR #29; broader property tests pending | Mapping verified; judge wrapper needed |
+| 104 | Maximum Depth of Binary Tree | Binary Trees | Easy | [MaximumDepth.java](./14-Binary-Trees/01-Part-1-Fundamentals/MaximumDepth.java) | Not independently verified | Valid/malformed level-order parser cases in PR #54; depth property tests pending | Mapping verified; level-order demo is not a Solution wrapper |
+| 543 | Diameter of Binary Tree | Binary Trees | Easy | [TreeDiameter.java](./14-Binary-Trees/03-Part-3-Advanced-Problems/TreeDiameter.java) | Not independently verified | 3,000 random trees compared with brute-force diameter in PR #54 | Mapping verified; judge wrapper needed |
+| 98 | Validate Binary Search Tree | BST | Medium | [ValidateBST.java](./15-Binary-Search-Trees/02-Part-B-Validation-and-Advanced/ValidateBST.java) | Not independently verified | Included in 169,085 BST reference checks in PR #55 | Method adapter/name and TreeNode wrapper required |
+| 108 | Convert Sorted Array to Binary Search Tree | BST | Easy | [SortedArrayToBST.java](./15-Binary-Search-Trees/02-Part-B-Validation-and-Advanced/SortedArrayToBST.java) | Not independently verified | Included in 169,085 BST reference checks in PR #55 | Range-based `build` requires full-range judge adapter |
+| 230 | Kth Smallest Element in a BST | BST | Medium | [KthSmallestBST.java](./15-Binary-Search-Trees/02-Part-B-Validation-and-Advanced/KthSmallestBST.java) | Not independently verified | Included in 169,085 BST reference checks in PR #55 | Method shape matches; TreeNode/class wrapper required |
+| 700 | Search in a Binary Search Tree | BST | Easy | [SearchInBST.java](./15-Binary-Search-Trees/01-Part-A-Operations/SearchInBST.java) | Not independently verified | Included in 169,085 BST reference checks in PR #55 | Added `searchNode` to return the matching subtree |
+| 701 | Insert into a Binary Search Tree | BST | Medium | [InsertIntoBST.java](./15-Binary-Search-Trees/01-Part-A-Operations/InsertIntoBST.java) | Not independently verified | Included in 169,085 BST reference checks in PR #55 | Method behavior matches; wrapper rename/type adapter required |
+| 450 | Delete Node in a BST | BST | Medium | [DeleteFromBST.java](./15-Binary-Search-Trees/01-Part-A-Operations/DeleteFromBST.java) | Not independently verified | Included in 169,085 BST reference checks in PR #55 | Method behavior matches; wrapper rename/type adapter required |
 
 ## Repository reconciliation
 Existing topic folders and branches contain additional practice and solutions. Their existence does not automatically mean they have been audited, tested or linked here. Reconcile them incrementally and retain evidence.
@@ -98,6 +123,14 @@ Copy this table into your own notes as you work:
 | | | | | | | |
 
 
+
+
+### Canonical-file notes
+
+- #217 uses the LeetCode-tagged Hashing copy in `16-Heaps-and-Hashing`; the similarly named Arrays Basics file is a separate console example.
+- #215 uses the heap implementation in `16-Heaps-and-Hashing`; the Arrays Basics copy is a sort-based demonstration.
+- #56 uses the reusable method in `18-Greedy`; the Arrays Basics copy is a console-only exercise.
+- The #53 implementation uses a `long` helper for general safety and exposes an `int maxSubArray(int[])` adapter for LeetCode's constraints.
 
 ## Repository solution cross-reference (path inventory, not judge verification)
 
