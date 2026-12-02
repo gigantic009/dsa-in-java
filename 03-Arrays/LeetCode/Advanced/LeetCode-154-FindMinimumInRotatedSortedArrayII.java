@@ -8,6 +8,26 @@
 import java.util.Scanner;
 
 class LeetCode154FindMinimumInRotatedSortedArrayII {
+    public static int findMin(int[] numbers) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException("Array must not be empty.");
+        }
+
+        int left = 0;
+        int right = numbers.length - 1;
+        while (left < right) {
+            int middle = left + (right - left) / 2;
+            if (numbers[middle] > numbers[right]) {
+                left = middle + 1;
+            } else if (numbers[middle] < numbers[right]) {
+                right = middle;
+            } else {
+                right--;
+            }
+        }
+        return numbers[left];
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
@@ -21,26 +41,7 @@ class LeetCode154FindMinimumInRotatedSortedArrayII {
             numbers[i] = sc.nextInt();
         }
 
-        // The minimum remains within the current interval.
-        int left = 0;
-        int right = n - 1;
-        while (left < right) {
-            int middle = left + (right - left) / 2;
-            // Compare middle with the right endpoint to choose the search direction.
-            if (numbers[middle] > numbers[right]) {
-                left = middle + 1;
-            } else if (numbers[middle] < numbers[right]) {
-                right = middle;
-            } else {
-                /*
-                 * Equal endpoints provide no directional information.
-                 * Shrink right by one; this may degrade to linear time with duplicates,
-                 * but it does not discard a possible minimum.
-                 */
-                right--;
-            }
-        }
-        System.out.println(numbers[left]);
+        System.out.println(findMin(numbers));
         sc.close();
     }
 }
