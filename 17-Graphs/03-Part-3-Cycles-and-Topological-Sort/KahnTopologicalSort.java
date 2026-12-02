@@ -3,8 +3,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 
-/** Kahn's algorithm; an empty result indicates a directed cycle. */
+/** Kahn's algorithm. Throws when the directed graph contains a cycle. */
 public class KahnTopologicalSort {
+
     public static List<Integer> sort(List<List<Integer>> graph) {
         BFS.validateGraph(graph);
 
@@ -37,10 +38,11 @@ public class KahnTopologicalSort {
             }
         }
 
-        if (order.size() == vertices) {
-            return order;
+        if (order.size() != vertices) {
+            throw new IllegalArgumentException("Graph contains a directed cycle.");
         }
-        return new ArrayList<>();
+
+        return order;
     }
 
     public static void main(String[] args) {
