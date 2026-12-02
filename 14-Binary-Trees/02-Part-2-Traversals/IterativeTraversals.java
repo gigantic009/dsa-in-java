@@ -1,21 +1,20 @@
 /*
  * Problem: Iterative Preorder, Inorder and Postorder Traversals
  * Difficulty: Easy
- * Interview practice: Standard binary-tree traversal fundamentals.
  *
  * Preorder: Node -> Left -> Right
  * Inorder: Left -> Node -> Right
  * Postorder: Left -> Right -> Node
  *
  * Time complexity: O(n) per traversal.
- * Auxiliary space: O(h) for preorder/inorder; O(n) for this two-stack postorder.
+ * Auxiliary space: O(h) for preorder/inorder; O(n) for two-stack postorder.
  */
-
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.List;
 
 public class IterativeTraversals {
-
     static class Node {
         int value;
         Node left;
@@ -26,10 +25,10 @@ public class IterativeTraversals {
         }
     }
 
-    // Visit the node first, then push right and left (left is processed first).
-    static void preorder(Node root) {
+    public static List<Integer> preorder(Node root) {
+        List<Integer> result = new ArrayList<>();
         if (root == null) {
-            return;
+            return result;
         }
 
         Deque<Node> stack = new ArrayDeque<>();
@@ -37,8 +36,9 @@ public class IterativeTraversals {
 
         while (!stack.isEmpty()) {
             Node node = stack.pop();
-            System.out.print(node.value + " ");
+            result.add(node.value);
 
+            // Push right first so left is processed first.
             if (node.right != null) {
                 stack.push(node.right);
             }
@@ -46,11 +46,12 @@ public class IterativeTraversals {
                 stack.push(node.left);
             }
         }
-        System.out.println();
+
+        return result;
     }
 
-    // Save ancestors while walking left, then visit and move right.
-    static void inorder(Node root) {
+    public static List<Integer> inorder(Node root) {
+        List<Integer> result = new ArrayList<>();
         Deque<Node> stack = new ArrayDeque<>();
         Node current = root;
 
@@ -61,23 +62,24 @@ public class IterativeTraversals {
             }
 
             current = stack.pop();
-            System.out.print(current.value + " ");
+            result.add(current.value);
             current = current.right;
         }
-        System.out.println();
+
+        return result;
     }
 
-    // Two stacks make postorder straightforward for beginners to follow.
-    static void postorder(Node root) {
+    public static List<Integer> postorder(Node root) {
+        List<Integer> result = new ArrayList<>();
         if (root == null) {
-            return;
+            return result;
         }
 
         Deque<Node> first = new ArrayDeque<>();
         Deque<Node> second = new ArrayDeque<>();
         first.push(root);
 
-        // Reverse a root-first processing order into left-right-node.
+        // The second stack reverses root-right-left into left-right-root.
         while (!first.isEmpty()) {
             Node node = first.pop();
             second.push(node);
@@ -91,9 +93,10 @@ public class IterativeTraversals {
         }
 
         while (!second.isEmpty()) {
-            System.out.print(second.pop().value + " ");
+            result.add(second.pop().value);
         }
-        System.out.println();
+
+        return result;
     }
 
     public static void main(String[] args) {
@@ -103,20 +106,14 @@ public class IterativeTraversals {
         //     2   3
         //    / \
         //   4   5
-
         Node root = new Node(1);
         root.left = new Node(2);
         root.right = new Node(3);
         root.left.left = new Node(4);
         root.left.right = new Node(5);
 
-        System.out.print("Preorder: ");
-        preorder(root);
-
-        System.out.print("Inorder: ");
-        inorder(root);
-
-        System.out.print("Postorder: ");
-        postorder(root);
+        System.out.println("Preorder: " + preorder(root));
+        System.out.println("Inorder: " + inorder(root));
+        System.out.println("Postorder: " + postorder(root));
     }
 }
