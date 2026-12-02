@@ -60,12 +60,12 @@ The files above are standalone learning demonstrations. The table below records 
 | #56 | `int[][] merge(int[][] intervals)` | Console-only; no reusable method |
 | #75 | `void sortColors(int[] nums)` | Console-only; no reusable method |
 | #121 | `int maxProfit(int[] prices)` | `long maxProfit(int[] prices)`; the widened return type must be adapted |
-| #123 | `int maxProfit(int[] prices)` | Console-only; no reusable method |
-| #128 | `int longestConsecutive(int[] nums)` | Console-only; no reusable method |
-| #136 | `int singleNumber(int[] nums)` | Console-only; no reusable method |
-| #152 | `int maxProduct(int[] nums)` | Console-only; no reusable method |
-| #154 | `int findMin(int[] nums)` | Console-only; no reusable method |
-| #179 | `String largestNumber(int[] nums)` | Console-only; no reusable method |
+| #123 | `int maxProfit(int[] prices)` | Same method name, parameter type and result type; place it in a `Solution` class |
+| #128 | `int longestConsecutive(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
+| #136 | `int singleNumber(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
+| #152 | `int maxProduct(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
+| #154 | `int findMin(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
+| #179 | `String largestNumber(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
 | #215 | `int findKthLargest(int[] nums, int k)` | Console-only; no reusable method |
 | #217 | `boolean containsDuplicate(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
 | #238 | `int[] productExceptSelf(int[] nums)` | `long[] productExceptSelf(int[] numbers)`; adapt the result type to the judge's `int[]` contract |
