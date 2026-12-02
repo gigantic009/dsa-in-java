@@ -71,3 +71,19 @@ A balanced BST has O(log n) height. A degenerate tree can have O(n) height, so d
 2. Trace deletion for a leaf, a node with one child, and a node with two children.
 3. Explain why inorder traversal is sorted.
 4. Test empty input, singleton input, duplicates, an unsorted range, invalid bounds and both integer extremes.
+
+
+## LeetCode mapping and signature notes
+
+The problem IDs, titles and difficulty labels below were checked against the official problem pages on **2026-12-02**.
+
+| LeetCode problem | Difficulty | Repository source | Judge-signature note |
+|---|---|---|---|
+| [#98 Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | Medium | `ValidateBST.java` | Repository method is `isValid`; judge wrapper uses `isValidBST`. |
+| [#108 Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | Easy | `SortedArrayToBST.java` | Repository method takes `(values, low, high)`; judge wrapper calls it with the full range. |
+| [#230 Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Medium | `KthSmallestBST.java` | `kthSmallest(root, k)` has the expected method name and result type; adapt the node type and class wrapper. |
+| [#700 Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/) | Easy | `SearchInBST.java` | `searchNode(root, key)` returns the matching subtree. The original `search` method remains as a boolean membership helper. |
+| [#701 Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/) | Medium | `InsertIntoBST.java` | `insert(root, key)` returns the updated root; rename in the judge wrapper. |
+| [#450 Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) | Medium | `DeleteFromBST.java` | `delete(root, key)` returns the updated root; rename in the judge wrapper. |
+
+These files are course examples with their own nested Node classes, not ready-made `class Solution` submissions. A judge adapter must use the judge's TreeNode type and exact method name. The insert example ignores duplicates; LeetCode #701 guarantees the inserted value is new. The delete/search examples assume the strict-BST ordering rule.

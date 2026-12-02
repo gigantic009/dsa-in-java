@@ -1,6 +1,7 @@
 /*
  * Problem: Delete a Node from a Binary Search Tree
  * Difficulty: Medium
+ * LeetCode: 450 - Delete Node in a BST
  * Interview practice: Common BST operation.
  * Duplicate keys are ignored by this repository's insertion convention.
  *
