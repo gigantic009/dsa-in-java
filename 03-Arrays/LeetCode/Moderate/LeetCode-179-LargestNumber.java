@@ -7,15 +7,56 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 class LeetCode179LargestNumber {
+    public static String largestNumber(int[] numbers) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException("Array must contain at least one number.");
+        }
+
+        String[] tokens = new String[numbers.length];
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] < 0) {
+                throw new IllegalArgumentException("Numbers must be non-negative.");
+            }
+            tokens[i] = String.valueOf(numbers[i]);
+        }
+
+        Arrays.sort(tokens, (first, second) ->
+                (second + first).compareTo(first + second));
+        if (tokens[0].equals("0")) {
+            return "0";
+        }
+
+        StringBuilder result = new StringBuilder();
+        for (String token : tokens) {
+            result.append(token);
+        }
+        return result.toString();
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int n = scanner.nextInt();
-        String[] numbers = new String[n];
+        if (n == 0) {
+            System.out.println("");
+            scanner.close();
+            return;
+        }
+        if (n < 0) {
+            System.out.println("Array size must be non-negative.");
+            scanner.close();
+            return;
+        }
+        int[] numbers = new int[n];
         for (int i = 0; i < n; i++) {
-            long value = scanner.nextLong();
-            if (value < 0) {
-                System.out.println("Inputs must be non-negative");
-                scanner.close();
+            numbers[i] = scanner.nextInt();
+        }
+
+        try {
+            System.out.println(largestNumber(numbers));
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+        }
+        scanner.close();
                 return;
             }
             // Strings let the comparator test concatenated orders without overflow.
