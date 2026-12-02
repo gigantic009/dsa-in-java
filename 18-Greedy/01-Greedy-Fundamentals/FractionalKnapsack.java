@@ -64,11 +64,13 @@ public class FractionalKnapsack {
                 addedValue = amount * ratio;
             }
 
-            if (!Double.isFinite(total + addedValue)) {
-                throw new ArithmeticException("Total value exceeds the double range.");
+            // This detects IEEE-754 overflow; very small additions may still round away.
+            double nextTotal = total + addedValue;
+            if (!Double.isFinite(nextTotal)) {
+                throw new ArithmeticException("Computed total is not finite.");
             }
 
-            total += addedValue;
+            total = nextTotal;
             capacity -= amount;
         }
 
