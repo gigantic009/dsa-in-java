@@ -13,9 +13,10 @@ public class FractionalKnapsack {
                 throw new IllegalArgumentException(
                         "Item values must be finite; weight must be positive.");
             }
-            if (!Double.isFinite(value / weight)) {
+            double ratio = value / weight;
+            if (!Double.isFinite(ratio) || (value > 0 && ratio == 0.0)) {
                 throw new IllegalArgumentException(
-                        "Value-to-weight ratio must be finite.");
+                        "Positive value-to-weight ratios must be representable as finite doubles.");
             }
 
             this.value = value;
@@ -48,8 +49,8 @@ public class FractionalKnapsack {
             }
 
             double amount = Math.min(capacity, item.weight);
-            double fraction = amount / item.weight;
-            double addedValue = fraction * item.value;
+            double ratio = item.value / item.weight;
+            double addedValue = amount * ratio;
 
             if (!Double.isFinite(total + addedValue)) {
                 throw new ArithmeticException("Total value exceeds the double range.");
