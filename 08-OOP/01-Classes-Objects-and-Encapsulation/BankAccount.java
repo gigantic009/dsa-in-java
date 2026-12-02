@@ -15,13 +15,18 @@ public class BankAccount {
         balance = initialBalance;
     }
 
-    // Returns false when the deposit is invalid or would overflow the balance.
+    // Rejects invalid deposits, overflow, and amounts too small to change the balance.
     public boolean deposit(double amount) {
-        if (!Double.isFinite(amount) || amount <= 0 || amount > Double.MAX_VALUE - balance) {
+        if (!Double.isFinite(amount) || amount <= 0) {
             return false;
         }
 
-        balance += amount;
+        double updatedBalance = balance + amount;
+        if (!Double.isFinite(updatedBalance) || updatedBalance <= balance) {
+            return false;
+        }
+
+        balance = updatedBalance;
         return true;
     }
 
