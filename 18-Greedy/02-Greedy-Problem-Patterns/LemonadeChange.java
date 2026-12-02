@@ -37,7 +37,12 @@ public class LemonadeChange {
         return true;
     }
 
-    // LeetCode method name; canChange remains the descriptive course method.\n    public static boolean lemonadeChange(int[] bills) {\n        return canChange(bills);\n    }\n\n    public static void main(String[] args) {
+    // LeetCode method name; canChange remains the descriptive course method.
+    public static boolean lemonadeChange(int[] bills) {
+        return canChange(bills);
+    }
+
+    public static void main(String[] args) {
         System.out.println(canChange(new int[]{5, 5, 5, 10, 20})); // true
     }
 }
