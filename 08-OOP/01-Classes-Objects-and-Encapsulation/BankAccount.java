@@ -1,21 +1,28 @@
 import java.util.Scanner;
 
-/** Demonstrates encapsulation through a simple bank account. */
+/**
+ * Demonstrates encapsulation through a simple bank account.
+ * Uses double for a small OOP example, not for real currency calculations.
+ */
 public class BankAccount {
-    private double balance; // The balance can only be changed through account methods.
+    private double balance;
 
     public BankAccount(double initialBalance) {
         if (!Double.isFinite(initialBalance) || initialBalance < 0) {
             throw new IllegalArgumentException("Initial balance must be finite and non-negative.");
         }
+
         balance = initialBalance;
     }
 
-    // Deposits only finite, positive amounts. Invalid values leave state unchanged.
-    public void deposit(double amount) {
-        if (Double.isFinite(amount) && amount > 0 && amount <= Double.MAX_VALUE - balance) {
-            balance += amount;
+    // Returns false when the deposit is invalid or would overflow the balance.
+    public boolean deposit(double amount) {
+        if (!Double.isFinite(amount) || amount <= 0 || amount > Double.MAX_VALUE - balance) {
+            return false;
         }
+
+        balance += amount;
+        return true;
     }
 
     // Returns false for non-finite, non-positive or unaffordable withdrawals.
@@ -28,7 +35,6 @@ public class BankAccount {
         return true;
     }
 
-    // Provides access to the balance without exposing the field itself.
     public double getBalance() {
         return balance;
     }
@@ -48,7 +54,8 @@ public class BankAccount {
         BankAccount account = new BankAccount(initialBalance);
 
         System.out.print("Deposit amount: ");
-        account.deposit(sc.nextDouble());
+        double depositAmount = sc.nextDouble();
+        System.out.println("Deposit successful: " + account.deposit(depositAmount));
 
         System.out.print("Withdrawal amount: ");
         double withdrawal = sc.nextDouble();
