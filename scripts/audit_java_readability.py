@@ -20,7 +20,7 @@ def find_text_block_end(line: str, start: int) -> int | None:
             cursor -= 1
         if backslashes % 2 == 0:
             return index
-        index = line.find('"""', index + 3)
+        index = line.find('"""', index + 1)
     return None
 
 
