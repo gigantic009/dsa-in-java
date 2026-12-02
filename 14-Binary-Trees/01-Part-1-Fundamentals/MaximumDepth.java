@@ -15,12 +15,16 @@ public class MaximumDepth {
         int value;
         Node left;
         Node right;
-        Node(int value) { this.value = value; }
+        Node(int value) {
+            this.value = value;
+        }
     }
 
     // Depth is measured in nodes along the longest root-to-leaf path.
     public static int maxDepth(Node root) {
-        if (root == null) return 0;
+        if (root == null) {
+            return 0;
+        }
         return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
     }
 
@@ -33,7 +37,9 @@ public class MaximumDepth {
         if (values == null) {
             throw new IllegalArgumentException("Level-order values must not be null.");
         }
-        if (values.length == 0) return null;
+        if (values.length == 0) {
+            return null;
+        }
         if (values[0] == -1) {
             if (values.length > 1) {
                 throw new IllegalArgumentException("A missing root cannot have child entries.");
