@@ -8,17 +8,29 @@ public class CountTreeNodes {
         int value;
         Node left;
         Node right;
-        Node(int value) { this.value = value; }
+
+        Node(int value) {
+            this.value = value;
+        }
     }
 
     public static int countNodes(Node root) {
-        if (root == null) return 0;
+        if (root == null) {
+            return 0;
+        }
+
         return 1 + countNodes(root.left) + countNodes(root.right);
     }
 
     public static int countLeaves(Node root) {
-        if (root == null) return 0;
-        if (root.left == null && root.right == null) return 1;
+        if (root == null) {
+            return 0;
+        }
+
+        if (root.left == null && root.right == null) {
+            return 1;
+        }
+
         return countLeaves(root.left) + countLeaves(root.right);
     }
 
