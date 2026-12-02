@@ -1,10 +1,9 @@
 /*
- * Problem: Find the minimum element in a rotated sorted array.
+ * Problem: Find the minimum element in a rotated sorted array that may contain duplicates.
  * LeetCode: #154
  * Time: O(log n) average | O(n) worst case with duplicates
  * Auxiliary space: O(1)
  */
-
 import java.util.Scanner;
 
 class LeetCode154FindMinimumInRotatedSortedArrayII {
@@ -29,19 +28,19 @@ class LeetCode154FindMinimumInRotatedSortedArrayII {
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
         if (n <= 0) {
-            System.out.println("Array is empty");
-            sc.close();
+            System.out.println("Array size must be positive.");
+            scanner.close();
             return;
         }
+
         int[] numbers = new int[n];
         for (int i = 0; i < n; i++) {
-            numbers[i] = sc.nextInt();
+            numbers[i] = scanner.nextInt();
         }
-
         System.out.println(findMin(numbers));
-        sc.close();
+        scanner.close();
     }
 }
