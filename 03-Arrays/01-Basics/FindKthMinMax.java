@@ -7,6 +7,22 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class FindKthMinMax {
+    public static int[] findKthMinMax(int[] numbers, int k) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException("Array must not be empty.");
+        }
+        if (k < 1 || k > numbers.length) {
+            throw new IllegalArgumentException("k must be between 1 and the array length.");
+        }
+
+        int[] sortedNumbers = Arrays.copyOf(numbers, numbers.length);
+        Arrays.sort(sortedNumbers);
+        return new int[] {
+                sortedNumbers[k - 1],
+                sortedNumbers[sortedNumbers.length - k]
+        };
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
@@ -26,12 +42,9 @@ public class FindKthMinMax {
             return;
         }
 
-        // Sorting makes the positions of the order statistics predictable.
-        Arrays.sort(numbers);
-        // In ascending order, the kth smallest is k - 1 (zero-based indexing).
-        System.out.println("Kth smallest: " + numbers[k - 1]);
-        // The kth largest is counted from the opposite end: n - k.
-        System.out.println("Kth largest: " + numbers[n - k]);
+        int[] result = findKthMinMax(numbers, k);
+        System.out.println("Kth smallest: " + result[0]);
+        System.out.println("Kth largest: " + result[1]);
         sc.close();
     }
 }
