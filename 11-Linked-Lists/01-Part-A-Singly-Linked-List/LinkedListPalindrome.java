@@ -1,5 +1,7 @@
 // Checks a list palindrome in O(n) time and O(1) auxiliary space.
 // The second half is reversed temporarily and restored before returning.
+import java.util.Scanner;
+
 public class LinkedListPalindrome {
     static class Node {
         int value;
@@ -36,11 +38,12 @@ public class LinkedListPalindrome {
                 result = false;
                 break;
             }
+
             first = first.next;
             second = second.next;
         }
 
-        // Restore the list before returning.
+        // Restore the original links even when a mismatch was found.
         slow.next = reverse(secondHalf);
         return result;
     }
@@ -55,15 +58,48 @@ public class LinkedListPalindrome {
             previous = current;
             current = next;
         }
+
         return previous;
     }
 
     public static void main(String[] args) {
-        Node head = new Node(1);
-        head.next = new Node(2);
-        head.next.next = new Node(2);
-        head.next.next.next = new Node(1);
+        Scanner scanner = new Scanner(System.in);
 
-        System.out.println(isPalindrome(head));
+        System.out.print("Enter node count: ");
+        if (!scanner.hasNextInt()) {
+            System.out.println("Node count must be an integer.");
+            scanner.close();
+            return;
+        }
+
+        int n = scanner.nextInt();
+        if (n < 0) {
+            System.out.println("Count cannot be negative.");
+            scanner.close();
+            return;
+        }
+
+        Node head = null;
+        Node tail = null;
+        System.out.println("Enter node values:");
+
+        for (int i = 0; i < n; i++) {
+            if (!scanner.hasNextInt()) {
+                System.out.println("Every node value must be an integer.");
+                scanner.close();
+                return;
+            }
+
+            Node node = new Node(scanner.nextInt());
+            if (head == null) {
+                head = node;
+            } else {
+                tail.next = node;
+            }
+            tail = node;
+        }
+
+        System.out.println("Palindrome: " + isPalindrome(head));
+        scanner.close();
     }
 }
