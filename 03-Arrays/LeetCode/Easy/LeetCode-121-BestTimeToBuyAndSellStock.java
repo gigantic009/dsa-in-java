@@ -3,40 +3,59 @@
  * LeetCode: #121
  * Time: O(n) | Auxiliary space: O(1)
  */
-
 import java.util.Scanner;
 
 class LeetCode121BestTimeToBuyAndSellStock {
-    public static long maxProfit(int[] prices) {
-        // Fewer than two days means no buy-then-sell transaction is possible.
+    // LeetCode expects an int result under its stated price constraints.
+    public static int maxProfit(int[] prices) {
+        return Math.toIntExact(maxProfitLong(prices));
+    }
+
+    // The console example keeps a long result for unrestricted int input values.
+    private static long maxProfitLong(int[] prices) {
+        if (prices == null) {
+            throw new IllegalArgumentException("Prices must not be null.");
+        }
+
+        for (int price : prices) {
+            if (price < 0) {
+                throw new IllegalArgumentException("Prices must be non-negative.");
+            }
+        }
+
         if (prices.length < 2) {
             return 0;
         }
-        // Keep the cheapest price seen before/at the current day as a buy candidate.
+
         int minimumPrice = prices[0];
         long maximumProfit = 0;
         for (int i = 1; i < prices.length; i++) {
-            // Selling today gives the best profit using the cheapest earlier buy.
             long currentProfit = (long) prices[i] - minimumPrice;
-            if (currentProfit > maximumProfit) {
-                maximumProfit = currentProfit;
-            }
-            // Update the buy candidate for future days, after checking today's sale.
-            if (prices[i] < minimumPrice) {
-                minimumPrice = prices[i];
-            }
+            maximumProfit = Math.max(maximumProfit, currentProfit);
+            minimumPrice = Math.min(minimumPrice, prices[i]);
         }
         return maximumProfit;
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        if (n < 0) {
+            System.out.println("Array size must be non-negative.");
+            scanner.close();
+            return;
+        }
+
         int[] prices = new int[n];
         for (int i = 0; i < n; i++) {
-            prices[i] = sc.nextInt();
+            prices[i] = scanner.nextInt();
         }
-        System.out.println(maxProfit(prices));
-        sc.close();
+
+        try {
+            System.out.println(maxProfitLong(prices));
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+        }
+        scanner.close();
     }
 }

@@ -1,30 +1,37 @@
 /*
  * Problem: Find the maximum water a pair of vertical lines can contain.
  * LeetCode: #11
- * Time Complexity: O(n)
- * Space Complexity: O(1)
+ * Time: O(n) | Auxiliary space: O(1)
  */
-
 import java.util.Scanner;
 
 class LeetCode11ContainerWithMostWater {
-    public static long maxArea(int[] heights) {
-        // Start with the widest container and gradually reduce its width.
+    // LeetCode expects an int result under its stated input constraints.
+    public static int maxArea(int[] heights) {
+        return Math.toIntExact(maxAreaLong(heights));
+    }
+
+    // The console example keeps a long result for unrestricted int input values.
+    private static long maxAreaLong(int[] heights) {
+        if (heights == null) {
+            throw new IllegalArgumentException("Heights must not be null.");
+        }
+
+        for (int height : heights) {
+            if (height < 0) {
+                throw new IllegalArgumentException("Heights must be non-negative.");
+            }
+        }
+
         int left = 0;
         int right = heights.length - 1;
         long maximumArea = 0;
         while (left < right) {
-            // The shorter line limits the water height for this pair.
             int width = right - left;
             int smallerHeight = Math.min(heights[left], heights[right]);
             long currentArea = (long) width * smallerHeight;
-            if (currentArea > maximumArea) {
-                maximumArea = currentArea;
-            }
-            /*
-             * Move the shorter side: keeping it while reducing width cannot improve
-             * the area, and moving the taller side cannot raise the limiting height.
-             */
+            maximumArea = Math.max(maximumArea, currentArea);
+
             if (heights[left] < heights[right]) {
                 left++;
             } else {
@@ -35,13 +42,24 @@ class LeetCode11ContainerWithMostWater {
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        if (n < 0) {
+            System.out.println("Array size must be non-negative.");
+            scanner.close();
+            return;
+        }
+
         int[] heights = new int[n];
         for (int i = 0; i < n; i++) {
-            heights[i] = sc.nextInt();
+            heights[i] = scanner.nextInt();
         }
-        System.out.println(maxArea(heights));
-        sc.close();
+
+        try {
+            System.out.println(maxAreaLong(heights));
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+        }
+        scanner.close();
     }
 }

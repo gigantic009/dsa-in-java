@@ -49,28 +49,28 @@ The files above are standalone learning demonstrations. The table below records 
 
 | ID | Expected LeetCode method | Current repository entry point |
 |---:|---|---|
-| #4 | `double findMedianSortedArrays(int[] nums1, int[] nums2)` | `findMedian(int[] first, int[] second)`; rename the method when adapting |
-| #11 | `int maxArea(int[] height)` | `long maxArea(int[] heights)`; the widened return type must be adapted to the judge's `int` contract |
+| #4 | `double findMedianSortedArrays(int[] nums1, int[] nums2)` | Exact alias exists; place it in a `Solution` class |
+| #11 | `int maxArea(int[] height)` | Exact method and return type; long helper retained for the console demo |
 | #15 | `List<List<Integer>> threeSum(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
-| #31 | `void nextPermutation(int[] nums)` | Console-only; no reusable method |
-| #33 | `int search(int[] nums, int target)` | Console-only; no reusable method |
-| #42 | `int trap(int[] height)` | `long trap(int[] heights)`; the widened return type must be adapted |
+| #31 | `void nextPermutation(int[] nums)` | LeetCode-folder copy is console-only; reusable method exists in `03-Arrays/02-Searching/NextPermutation.java` |
+| #33 | `int search(int[] nums, int target)` | LeetCode-folder copy is console-only; reusable method exists in `04-Searching-and-Sorting/01-Binary-Search/SearchRotatedArray.java` |
+| #42 | `int trap(int[] height)` | Exact method and return type; long helper retained for the console demo |
 | #45 | `int jump(int[] nums)` | `int jump(int[] jumps)`; same method name, parameter type and result type; place it in a `Solution` class |
-| #53 | `int maxSubArray(int[] nums)` | `long maxSubarraySum(int[] numbers)`; rename and adapt the widened return type |
-| #56 | `int[][] merge(int[][] intervals)` | Console-only; no reusable method |
-| #75 | `void sortColors(int[] nums)` | Console-only; no reusable method |
-| #121 | `int maxProfit(int[] prices)` | `long maxProfit(int[] prices)`; the widened return type must be adapted |
+| #53 | `int maxSubArray(int[] nums)` | Exact alias exists; long helper retained for the console demo |
+| #56 | `int[][] merge(int[][] intervals)` | LeetCode-folder copy is console-only; reusable method exists in `18-Greedy/02-Greedy-Problem-Patterns/MergeIntervals.java` |
+| #75 | `void sortColors(int[] nums)` | Related module has `sort(int[])`; exact judge method name still needs an adapter |
+| #121 | `int maxProfit(int[] prices)` | Exact method and return type; long helper retained for the console demo |
 | #123 | `int maxProfit(int[] prices)` | Same method name, parameter type and result type; place it in a `Solution` class |
 | #128 | `int longestConsecutive(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
 | #136 | `int singleNumber(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
 | #152 | `int maxProduct(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
 | #154 | `int findMin(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
 | #179 | `String largestNumber(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
-| #215 | `int findKthLargest(int[] nums, int k)` | Console-only; no reusable method |
+| #215 | `int findKthLargest(int[] nums, int k)` | LeetCode-folder copy is console-only; matching reusable method exists in `16-Heaps-and-Hashing/02-Heaps-and-Priority-Queues/KthLargestElement.java` |
 | #217 | `boolean containsDuplicate(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
-| #238 | `int[] productExceptSelf(int[] nums)` | `long[] productExceptSelf(int[] numbers)`; adapt the result type to the judge's `int[]` contract |
+| #238 | `int[] productExceptSelf(int[] nums)` | Exact method and return type; checked multiplication enforces the int-result contract |
 | #287 | `int findDuplicate(int[] nums)` | Same method name, parameter type and result type; place it in a `Solution` class |
-| #974 | `int subarraysDivByK(int[] nums, int k)` | Console-only; no reusable method |
+| #974 | `int subarraysDivByK(int[] nums, int k)` | Reusable method exists in `03-Arrays/04-Subarrays-and-Prefix-Sum/SubarraySumDivisibleByK.java`; LeetCode-folder copy remains a console demo |
 
 **How to use this table:** the expected signatures are the judge contract, not a claim that every repository file already implements that contract. For a direct submission, copy the algorithm into a `Solution` class, use the expected method name and types, and re-check the problem constraints before narrowing any `long` result. Console-only examples must first be refactored into a method. Variable names and the `static` modifier are not the important differences; class/method shape and return/parameter types are.
 
@@ -79,6 +79,11 @@ The files above are standalone learning demonstrations. The table below records 
 - Only exact LeetCode problem matches are included. Similar-looking questions with different requirements remain in the main Arrays problem collection.
 - Files are intended to be standalone console programs. Class names use problem numbers to avoid naming collisions.
 
+
+## Numeric-contract notes
+
+- **#238 Product of Array Except Self:** the judge-shaped method returns `int[]`. It counts zeros before multiplying, so two or more zeros return an all-zero array without overflowing an unused product. `Math.multiplyExact` makes an out-of-contract result explicit instead of silently wrapping.
+- **#974 Subarray Sums Divisible by K:** the judge method converts k to a positive `long` divisor before using `Math.floorMod`, handling negative k and `Integer.MIN_VALUE`. The console driver deliberately retains `long[]` input and a `long` result count, so values beyond int range and counts above `Integer.MAX_VALUE` are not truncated.
 
 ## Algorithm follow-up notes
 
