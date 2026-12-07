@@ -22,6 +22,9 @@ For every problem, record the signal that suggested the pattern, brute force, in
 ## Practice roadmap
 See [Core Patterns practice list](01-Core-Patterns/README.md) for the problem roadmap.
 
+## Interview readiness
+- [Interview Readiness: Debug, Review, Explain](02-Interview-Readiness-and-Code-Review.md) adds a repeatable interview workflow, original bug-hunting exercises, edge-case review checklist and practice log. It is informed by CoderPad's 2026 hiring survey; it is not a claim about every company's process.
+
 ## Sprint teaching approach
 Clarify constraints, derive brute force, identify the bottleneck, establish an invariant, implement, test, and analyze. Build pattern fluency across hashing, pointers, windows, binary search, prefix sums, stacks, BFS/DFS, heaps, backtracking and dynamic programming.
 
