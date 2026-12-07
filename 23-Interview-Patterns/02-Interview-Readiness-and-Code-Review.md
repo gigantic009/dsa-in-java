@@ -20,15 +20,19 @@ The report highlights technical discussion, live coding, debugging, explaining t
 
 ## Original practice exercises: review and repair
 
-These are original prompts, not copied platform problem statements.
+These are original prompts, not copied platform problem statements. Each exercise specifies the defect so students can reason from a reproducible example rather than assume the title proves a bug.
 
 ### Exercise A — Off-by-one in a window
 
-A method returns the maximum sum of any contiguous window of exactly k elements. Review a proposed implementation that adds the next element before removing the element leaving the window.
+A method returns the maximum sum of any contiguous window of exactly k elements. Its loop does this on each iteration:
 
-- Define the invariant for the current window.
-- Find the first iteration where the window has the wrong size.
-- Give a minimal counterexample and repair the update order.
+1. Add the incoming element to the running sum.
+2. Compare the running sum with the current maximum.
+3. If the running window now contains more than k elements, subtract the outgoing element.
+
+- Define the invariant for a window of exactly k elements.
+- Find the first iteration where the sum is evaluated at the wrong size.
+- Give a minimal counterexample and repair the update/evaluation order.
 - State behavior for k <= 0, k > array.length, and integer overflow.
 
 ### Exercise B — Unsafe binary-search midpoint
@@ -40,13 +44,27 @@ A binary search computes mid = (low + high) / 2.
 - Verify loop termination when the target is absent and when the search interval has one element.
 - Explain why sorted input is a precondition, not something binary search itself establishes.
 
-### Exercise C — Incorrect graph visited timing
+### Exercise C — Duplicate enqueue and unstable parent in BFS
 
-A breadth-first search marks a vertex visited only after removing it from the queue.
+A breadth-first search uses this flawed pseudocode:
 
-- Construct a graph where the same vertex is enqueued more than once.
-- Explain how this affects work and parent/distance assignment.
-- Repair the algorithm by choosing a consistent discovery-time rule.
+```text
+queue.add(start)
+while queue not empty:
+    u = queue.remove()
+    if visited[u]: continue
+    visited[u] = true
+    for v in neighbors(u):
+        if not visited[v]:
+            parent[v] = u
+            queue.add(v)
+```
+
+Because a vertex is marked visited only when dequeued, two vertices at the same BFS layer can enqueue the same neighbor before its first dequeue. The duplicate queue entries can waste work and overwrite the recorded parent before the first copy is processed.
+
+- Trace the graph S -> A, S -> B, A -> C, B -> C and show when C is enqueued twice.
+- Explain how duplicate enqueue and parent overwrite occur in this exact pseudocode.
+- Repair by marking discovery/visited when enqueuing, assigning parent once, and enqueueing each vertex at most once.
 - State the complexity with adjacency lists and identify the assumptions behind it.
 
 ### Exercise D — Comparator overflow
