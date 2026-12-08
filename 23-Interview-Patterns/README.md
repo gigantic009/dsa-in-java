@@ -24,6 +24,7 @@ See [Core Patterns practice list](01-Core-Patterns/README.md) for the problem ro
 
 ## Interview readiness
 - [Interview Readiness: Debug, Review, Explain](02-Interview-Readiness-and-Code-Review.md) adds a repeatable interview workflow, original bug-hunting exercises, edge-case review checklist and practice log. It is informed by CoderPad's 2026 hiring survey; it is not a claim about every company's process.
+- [Research-Inspired Interview Follow-ups](03-Research-Inspired-Interview-Followups.md) adds six original practice tasks on equal-split prefix sums, tree cut-cost DP, index-adjusted pair counting, target-sum submatrices, duplicate-edge topological sorting, and 0–1 BFS. It links recent public interview-experience summaries but does not reproduce candidate prompts or claim these exact tasks were asked.
 
 ## Sprint teaching approach
 Clarify constraints, derive brute force, identify the bottleneck, establish an invariant, implement, test, and analyze. Build pattern fluency across hashing, pointers, windows, binary search, prefix sums, stacks, BFS/DFS, heaps, backtracking and dynamic programming.
