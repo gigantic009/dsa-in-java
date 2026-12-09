@@ -22,6 +22,9 @@ For every problem, record the signal that suggested the pattern, brute force, in
 ## Practice roadmap
 See [Core Patterns practice list](01-Core-Patterns/README.md) for the problem roadmap.
 
+## Pattern recognition
+- [Pattern Recognition Under Interview Constraints](03-Pattern-Recognition-Decision-Guide.md) gives a constraint-first signal map, pattern preconditions, common false friends, and a spoken interview explanation checklist.
+
 ## Interview readiness
 - [Interview Readiness: Debug, Review, Explain](02-Interview-Readiness-and-Code-Review.md) adds a repeatable interview workflow, original bug-hunting exercises, edge-case review checklist and practice log. It is informed by CoderPad's 2026 hiring survey; it is not a claim about every company's process.
 
