@@ -27,7 +27,7 @@ jobs:
           python scripts/audit_java_readability.py --root . --markdown "$GITHUB_STEP_SUMMARY" --json java-readability-report.json
       - name: Upload report artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: java-readability-report
           path: java-readability-report.json
