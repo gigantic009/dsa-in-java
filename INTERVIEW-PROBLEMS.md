@@ -63,10 +63,9 @@ This practice roadmap is independently organized around common algorithmic conce
 
 Problem statements and platform trademarks belong to their respective owners. Links point to public problem pages; this repository does not reproduce their full statements.
 
-
 ## Newer pattern-focused practice (research snapshot: 5 Dec 2026)
 
-This section is a supplemental practice set assembled from publicly shared interview reports and independent pattern guides reviewed on 5 December 2026. These reports are anecdotal and self-reported; they do **not** establish that a company routinely asks a problem or guarantee future interview questions. Problem statements remain on their official platforms; this repository lists links and original pattern notes only.
+This supplemental set was assembled from public interview reports and independent pattern guides reviewed on 5 December 2026. Reports are anecdotal and self-reported; they do **not** establish that a company routinely asks a problem or guarantee future questions. Problem statements remain on official platforms; this repository lists links and original pattern notes only.
 
 | Pattern / skill | Problem | Difficulty | What to practise |
 |---|---|---|---|
@@ -75,16 +74,31 @@ This section is a supplemental practice set assembled from publicly shared inter
 | Data structure design + streaming | [Moving Average from Data Stream — LeetCode 346](https://leetcode.com/problems/moving-average-from-data-stream/) | Easy | Queue/ring-buffer design, rolling sum, fixed-window eviction |
 | Merge-sort counting / Fenwick tree | [Count of Smaller Numbers After Self — LeetCode 315](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) | Hard | Count while merging or use coordinate compression and a Fenwick tree |
 | State compression + optimization DP | [Minimum Time to Finish the Race — LeetCode 2188](https://leetcode.com/problems/minimum-time-to-finish-the-race/) | Hard | Precompute stint costs, then optimize race segmentation |
-| Prefix sum + difference / simulation | [Car Pooling — LeetCode 1094](https://leetcode.com/problems/car-pooling/) | Medium | Treat pickups/drop-offs as capacity changes; check every interval boundary |
+| Prefix sum + event simulation | [Car Pooling — LeetCode 1094](https://leetcode.com/problems/car-pooling/) | Medium | Model pickups/drop-offs as capacity changes; check interval boundaries |
 | String DP | [Decode Ways — LeetCode 91](https://leetcode.com/problems/decode-ways/) | Medium | Separate valid one-digit and two-digit transitions; handle zero carefully |
-| Hashing + remainder simulation | [Fraction to Recurring Decimal — LeetCode 166](https://leetcode.com/problems/fraction-to-recurring-decimal/) | Medium | Map remainder to output position; detect repeating cycles; handle sign and overflow |
+| Hashing + remainder simulation | [Fraction to Recurring Decimal — LeetCode 166](https://leetcode.com/problems/fraction-to-recurring-decimal/) | Medium | Map remainder to output position; detect cycles; handle sign and overflow |
 
-### Interview reports and research notes
+## Research-driven interview follow-ups: modeling before coding (11 Dec 2026)
 
-- A public LeetCode Discuss roundup of 2026 Google interview reports names graph/grid traversal, LC 410, trie + hash-map combinations and union-find invariants as reported patterns. It also cautions that exact first-hand reports are limited: [community roundup, 29 Sep 2026](https://leetcode.com/discuss/post/8546037/google-2026-interviews-8-leetcode-proble-6c8a/).
-- A separate 2026 pattern-based practice guide recommends learning problem structures rather than relying on large undifferentiated lists: [Masai DSA interview patterns and practice set, updated 11 Nov 2026](https://www.masaischool.com/resources/dsa-interview-questions).
-- Use these as leads for practice coverage, not as official company question banks. No proprietary statement, solution, company frequency table or provider workbook was copied into this repository.
+The 2026 CoderPad hiring survey says interview exercises include algorithmic questions, real-world simulations, system design, pair programming, code review and debugging; it also emphasizes debugging and explaining decisions. A public, self-reported interview roundup mentions graph traversal with extra state, topological reasoning, Trie + HashMap combinations and Union-Find correctness. These are useful **practice directions**, not verified company-wide question frequencies or official question banks.
+
+Try these original follow-up prompts after solving the canonical linked problems:
+
+1. **Grid search with state:** Starting from [Number of Islands — LeetCode 200](https://leetcode.com/problems/number-of-islands/), modify a grid-navigation exercise so a move is legal only if the previous move came from a different direction. Define the BFS state (cell plus previous direction), visited key and termination condition. Explain why marking only the cell visited can lose valid paths.
+2. **Dependency ranking:** Starting from [Course Schedule — LeetCode 207](https://leetcode.com/problems/course-schedule/), return a valid ordering and explain how to handle multiple valid answers, duplicate edges and a cycle. State whether adjacency order changes correctness or only which valid order is produced.
+3. **Connectivity under repeated unions:** Starting from [Number of Provinces — LeetCode 547](https://leetcode.com/problems/number-of-provinces/), implement DSU with path compression and union by size. Explain the invariant, amortized complexity, and why ordinary DSU does not directly support arbitrary edge deletions.
+4. **Prefix search plus ranking:** Starting from [Implement Trie — LeetCode 208](https://leetcode.com/problems/implement-trie-prefix-tree/), store a frequency map for words and return the top-k matching words for a prefix. Discuss where ranking work happens, how ties are ordered, and the trade-off between per-node caches and query-time filtering.
+5. **Review/debug exercise:** Inspect a candidate BFS/DSU/Trie implementation with duplicated work, incorrect visited timing, integer overflow or unclear null/empty-input behavior. Identify the smallest counterexample, fix it, then add a regression test and explain complexity before and after.
+
+For every follow-up, write: input contract, brute-force baseline, state representation, invariant, correctness argument, edge cases, test cases, time and space complexity. Avoid memorizing labels without understanding preconditions.
+
+### Research notes and sources
+- [CoderPad State of Tech Hiring 2026](https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/) — survey of 650+ global developers/recruiters; supports the assessment-format and debugging/code-review emphasis, not specific DSA question claims.
+- [Public LeetCode Discuss roundup of 2026 interview reports, 29 Sep 2026](https://leetcode.com/discuss/post/8546037/google-2026-interviews-8-leetcode-proble-6c8a/) — community synthesis; exact first-hand reports are limited.
+- [Masai DSA interview patterns and practice set, updated 11 Nov 2026](https://www.masaischool.com/resources/dsa-interview-questions) — pattern-oriented practice, not a company question bank.
+- [InternDoor interview report summary, 29 Nov 2026](https://blog.interndoor.com/tech-interview-questions-india-candidate-reports) — aggregates candidate reports; treat as self-reported trend data.
+
+No proprietary statements, solutions, provider workbook, or company-frequency table were copied into this repository.
 
 ### Self-test: identify the pattern before coding
-
-For each new problem, write down (1) input structure, (2) output objective, (3) constraints, (4) brute-force baseline, (5) candidate pattern and its preconditions, (6) invariant or recurrence, (7) edge cases, and (8) time/space complexity. Then solve without looking at a pattern label and explain why your chosen approach is valid.
+For each problem, write down (1) input structure, (2) output objective, (3) constraints, (4) brute-force baseline, (5) candidate pattern and preconditions, (6) invariant or recurrence, (7) edge cases, and (8) time/space complexity. Then solve without looking at a pattern label and explain why your approach is valid.
