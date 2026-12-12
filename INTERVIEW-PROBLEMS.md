@@ -88,3 +88,21 @@ This section is a supplemental practice set assembled from publicly shared inter
 ### Self-test: identify the pattern before coding
 
 For each new problem, write down (1) input structure, (2) output objective, (3) constraints, (4) brute-force baseline, (5) candidate pattern and its preconditions, (6) invariant or recurrence, (7) edge cases, and (8) time/space complexity. Then solve without looking at a pattern label and explain why your chosen approach is valid.
+
+
+## Research-driven coverage gaps (reviewed 12 Dec 2026)
+
+This small add-on deliberately targets patterns that are easy to under-practise in broad beginner lists. It is a practice suggestion, not a claim that a particular employer will ask these exact questions. Recent public pattern guides emphasize explaining constraints, invariants, and trade-offs rather than memorizing a fixed company question list ([Masai pattern guide, updated 12 Dec 2026](https://www.masaischool.com/resources/dsa-interview-questions); [DSA Tracker topic distribution, updated 5 Dec 2026](https://dsatracker.tech/blog/most-important-dsa-topics-for-interviews)).
+
+| Skill gap | Public problem | Difficulty | Interview follow-up |
+|---|---|---|---|
+| Monotonic stack + next-greater reasoning | [Daily Temperatures — LeetCode 739](https://leetcode.com/problems/daily-temperatures/) | Medium | Explain why each index is pushed and popped at most once; test equal temperatures |
+| Multi-source BFS and layer distance | [Rotting Oranges — LeetCode 994](https://leetcode.com/problems/rotting-oranges/) | Medium | Define the minute boundary; distinguish unreachable fresh cells from an empty queue |
+| Graph traversal with visited-state correctness | [Clone Graph — LeetCode 133](https://leetcode.com/problems/clone-graph/) | Medium | Why memoize a clone before traversing neighbors? Handle cycles and shared neighbors |
+| Greedy interval selection | [Non-overlapping Intervals — LeetCode 435](https://leetcode.com/problems/non-overlapping-intervals/) | Medium | Prove earliest-finish selection; clarify touching endpoints |
+| DP state and transition design | [Longest Increasing Subsequence — LeetCode 300](https://leetcode.com/problems/longest-increasing-subsequence/) | Medium | Compare O(n²) DP with O(n log n) tails; explain why tails is not itself the final subsequence |
+| Binary search on a monotone feasibility predicate | [Capacity To Ship Packages Within D Days — LeetCode 1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) | Medium | Derive lower/upper bounds; prove feasibility monotonicity and avoid overflow in midpoint |
+
+### How to review yourself
+
+For each problem, record the brute-force approach, chosen invariant/state, proof sketch, complexity, and at least three edge cases before checking an editorial. Do not label a solution interview-ready solely because it passes sample cases. Problem titles and links are pointers to the platform's canonical descriptions; no full statement or editorial solution is reproduced here.
