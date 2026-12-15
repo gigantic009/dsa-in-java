@@ -88,3 +88,28 @@ This section is a supplemental practice set assembled from publicly shared inter
 ### Self-test: identify the pattern before coding
 
 For each new problem, write down (1) input structure, (2) output objective, (3) constraints, (4) brute-force baseline, (5) candidate pattern and its preconditions, (6) invariant or recurrence, (7) edge cases, and (8) time/space complexity. Then solve without looking at a pattern label and explain why your chosen approach is valid.
+
+
+## New design and streaming practice (research snapshot: 15 Dec 2026)
+
+This original supplemental set extends the roadmap into online algorithms, event feeds, frequency-based eviction and interval-query reasoning. The research sources below are broad curriculum/interview-preparation references; they are not official employer question banks, and popularity claims should be treated as editorial or anecdotal.
+
+| Skill | Public problem | Difficulty | Practice objective |
+|---|---|---|---|
+| Two heaps + online median | [Find Median from Data Stream — LeetCode 295](https://leetcode.com/problems/find-median-from-data-stream/) | Hard | Maintain lower/upper heap size and ordering invariants; discuss duplicates, even counts and numeric representation |
+| Hashing + ordered feed design | [Design Twitter — LeetCode 355](https://leetcode.com/problems/design-twitter/) | Medium | Merge per-user timelines, bound retrieval work, preserve ordering and discuss follow/unfollow semantics |
+| LFU cache + recency tie-break | [LFU Cache — LeetCode 460](https://leetcode.com/problems/lfu-cache/) | Hard | Track frequency buckets and recency within a frequency; prove expected O(1) operations and handle capacity zero |
+| Prefix counts + combinatorics | [Count Number of Nice Subarrays — LeetCode 1248](https://leetcode.com/problems/count-number-of-nice-subarrays/) | Medium | Compare prefix-frequency counting with a two-window difference; explain why the window preconditions hold |
+| Offline queries + sorting | [Minimum Interval to Include Each Query — LeetCode 1851](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Hard | Sort intervals and queries, use a min-heap with lazy expiry, and preserve original query order |
+
+### Follow-up drill
+
+For each problem, first write the data-structure invariant and the operations it must support. Then state whether the complexity is worst-case, amortized or expected; identify what input distribution or implementation assumption is needed. Build tests for empty input, repeated values, ties, capacity limits, stale entries and adversarial operation order before optimizing.
+
+### Research and attribution
+
+- [Java DSA Interview Notes — pattern-based problem index](https://github.com/rahul22mrk/DSA-Interview-Notes-Java) (public community repository; use as a topic-discovery aid, not as proof of company frequency).
+- [Java Interview Handbook](https://srisairevanth.github.io/java-interview-handbook/) (published 2026; compiled/run examples are explicitly distinguished from unexecuted snippets).
+- [Masai Java interview questions](https://www.masaischool.com/resources/java-interview-questions) (updated 14 Dec 2026; explicitly notes that no company publishes its rubric and that its frequency framing is editorial).
+
+Only problem titles, IDs and links are listed; official statements remain on their platforms. The follow-up prompts and learning objectives here are original.
