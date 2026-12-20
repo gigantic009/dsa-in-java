@@ -15,7 +15,7 @@ Record whether edges are directed, whether weights are absent/equal/0-1/non-nega
 | All weights non-negative | Dijkstra + binary heap | O((V + E) log V) | Skip stale entries; negative edges invalidate the guarantee |
 | DAG; weights may be negative | Topological relaxation | O(V + E) | Directed acyclic graph required |
 | General graph with negative edges | Bellman–Ford | O(VE) | Extra pass detects source-reachable negative cycles |
-| Small graph; all-pairs distances | Floyd–Warshall | O(V^3) | Guard INF arithmetic |
+| Small graph; all-pairs distances | Floyd–Warshall | O(V^3) | Guard INF arithmetic; finite shortest paths require no negative cycle on the relevant route |
 
 The first four rows assume adjacency lists and a binary heap for Dijkstra. State and output requirements can add memory costs.
 
@@ -38,6 +38,8 @@ Relax every edge up to V-1 times: a shortest simple path has at most V-1 edges. 
 
 ### Floyd–Warshall
 For each intermediate vertex k, update dist[i][j] using dist[i][k] + dist[k][j]. Guard INF additions to prevent overflow and fake paths.
+
+A finite shortest-path answer exists for every reachable pair only when the graph has no negative-weight cycle. After the usual updates, a negative diagonal entry (dist[k][k] < 0) identifies a vertex that can participate in a negative cycle. A pair (i, j) has no finite minimum when i can reach such a k and k can reach j; its route can loop around the negative cycle arbitrarily many times and keep reducing its weight. A basic Floyd–Warshall distance matrix does not automatically convert every such affected entry to negative infinity, so either state the no-negative-cycle precondition or explicitly mark affected pairs.
 
 ## 4. Java-specific hazards
 
@@ -79,3 +81,4 @@ Explanations here are original; problem statements and editorials are not reprod
 - [DSA Tracker, topic distribution updated 5 Dec 2026](https://dsatracker.tech/blog/most-important-dsa-topics-for-interviews) — a curated set's distribution, not universal hiring statistics.
 - [Masai, DSA patterns and 40 practice problems](https://www.masaischool.com/resources/dsa-interview-questions) — explicitly notes that companies do not publish their question banks.
 - [CoderPad, State of Tech Hiring 2026](https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/) — survey evidence across algorithmic, real-world, design, debugging and code-review exercises; not a prediction for an individual interview.
+- [CP-Algorithms, Finding a negative cycle](https://cp-algorithms.com/graph/finding-negative-cycle-in-graph.html) — explains Floyd–Warshall detection and pairs affected by a negative cycle.
